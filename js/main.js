@@ -377,6 +377,74 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-expanded', !isOpen);
     });
   });
+
+  /* --- Shrinkable / Collapsible Footer (All Pages) --- */
+  const siteFooter = document.querySelector('footer.site-footer, footer.atelier-footer, footer#footer');
+  if (siteFooter && !siteFooter.dataset.collapsibleInit) {
+    siteFooter.dataset.collapsibleInit = '1';
+    const isAtelier = siteFooter.classList.contains('atelier-footer');
+
+    const topStrip = siteFooter.querySelector('.footer-top-strip');
+    const grid = siteFooter.querySelector('.atelier-footer-grid, .footer-grid');
+
+    if (grid) {
+      if (topStrip) topStrip.classList.add('footer-collapsible-part');
+      grid.classList.add('footer-collapsible-part');
+
+      const compactBar = document.createElement('div');
+      compactBar.className = 'footer-compact-bar';
+      compactBar.innerHTML = `
+        <div class="footer-compact-info">
+          <span class="footer-compact-brand">Aashiyana Decor &middot; Jaipur</span>
+          <span class="footer-compact-meta">
+            <span>Plot 8, Gopalpura Bypass, Mansarovar</span>
+            <span>&middot;</span>
+            <a href="tel:+919468634597">+91 94686 34597</a>
+            <span>&middot;</span>
+            <a href="https://wa.me/919468634597?text=Hi%20Aashiyana%20Decor%2C%20I%20am%20looking%20for%20a%20stone%20or%20tile%20quote." target="_blank" rel="noopener">WhatsApp</a>
+          </span>
+        </div>
+        <div class="footer-compact-nav" aria-label="Quick footer links">
+          <a href="/tiles">Tiles</a>
+          <a href="/granite">Granite</a>
+          <a href="/marble">Marble</a>
+          <a href="/quartz">Specta Quartz</a>
+          <a href="/blog">Blog</a>
+          <a href="/sitemap">Directory</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <button type="button" class="footer-toggle-btn" aria-expanded="false">
+          <span class="footer-toggle-label">Full Directory &amp; Showroom Info</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+      `;
+
+      const containerTarget = isAtelier
+        ? siteFooter.querySelector('.atelier-footer-container')
+        : (siteFooter.querySelector('.footer-main .container') || siteFooter);
+      const bottomEl = siteFooter.querySelector('.atelier-footer-bottom, .footer-bottom');
+
+      if (containerTarget) {
+        if (bottomEl && bottomEl.parentElement === containerTarget) {
+          containerTarget.insertBefore(compactBar, bottomEl);
+        } else {
+          containerTarget.appendChild(compactBar);
+        }
+      }
+
+      siteFooter.classList.add('footer-is-collapsible');
+
+      const toggleBtn = compactBar.querySelector('.footer-toggle-btn');
+      const toggleLabel = compactBar.querySelector('.footer-toggle-label');
+      if (toggleBtn && toggleLabel) {
+        toggleBtn.addEventListener('click', () => {
+          const expanded = siteFooter.classList.toggle('footer-expanded');
+          toggleBtn.setAttribute('aria-expanded', String(expanded));
+          toggleLabel.textContent = expanded ? 'Shrink Footer' : 'Full Directory & Showroom Info';
+        });
+      }
+    }
+  }
 });
 
 /* --- WhatsApp Form Integration --- */

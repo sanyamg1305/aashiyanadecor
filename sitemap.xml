@@ -102,7 +102,7 @@
   <!-- 8. Stone &amp; Tile Blog Hub -->
   <url>
     <loc>https://www.aashiyanadecor.in/blog</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -640,12 +640,96 @@
   <!-- Technical Maintenance Guide: Stone Care & Stain Removal Guide Jaipur -->
   <url>
     <loc>https://www.aashiyanadecor.in/stone-care-stain-removal-guide-jaipur</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://www.aashiyanadecor.in/images/marble/Statuario.webp</image:loc>
+      <image:loc>https://www.aashiyanadecor.in/images/marble/statuario-extra-marble-slab-jaipur.webp</image:loc>
       <image:title>Natural Stone and Quartz Care Stain Removal Guide Jaipur - Aashiyana Decor</image:title>
+    </image:image>
+  </url>
+
+  <!-- Blog 16: Makrana vs Italian Marble Pooja Room & Flooring -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/makrana-vs-italian-marble-pooja-room-flooring-jaipur</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/marble/ambaji-white-marble-rajasthan.webp</image:loc>
+      <image:title>Makrana Marble vs Italian Marble: Best White Stone for Pooja Rooms &amp; Flooring in Jaipur</image:title>
+    </image:image>
+  </url>
+
+  <!-- Blog 17: Granite Staircase Design & Anti-Skid Edges -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/granite-staircase-design-anti-skid-edges-jaipur</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/granite/black-pearl-staircase.webp</image:loc>
+      <image:title>Granite Staircase Design in Jaipur: Anti-Skid Grooves, Bullnose Edges &amp; Step Sizing</image:title>
+    </image:image>
+  </url>
+
+  <!-- Blog 18: Wooden Finish Tiles vs Hardwood Flooring -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/wooden-finish-tiles-vs-hardwood-flooring-jaipur</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/tiles/bold60_tile_11.webp</image:loc>
+      <image:title>Wooden Finish Tiles vs Hardwood &amp; WPC Flooring for Jaipur’s Heat &amp; Monsoons</image:title>
+    </image:image>
+  </url>
+
+  <!-- Blog 19: Calculate Tile, Marble & Granite Wastage + Adhesive Coverage -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/how-to-calculate-tile-marble-granite-wastage-jaipur</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/marble/calacatta-bookmatched-slab-jaipur.webp</image:loc>
+      <image:title>How to Calculate Tile, Marble &amp; Granite Wastage + Adhesive Coverage for Jaipur Homes</image:title>
+    </image:image>
+  </url>
+
+  <!-- Blog 20: Kota Stone vs Vitrified Parking Tiles -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/kota-stone-vs-parking-tiles-driveways-terraces-jaipur</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/tiles/bold60_tile_04.webp</image:loc>
+      <image:title>Kota Stone vs Vitrified Parking Tiles for Driveways, Terraces &amp; Courtyards in Jaipur</image:title>
+    </image:image>
+  </url>
+
+  <!-- Blog 21: Epoxy Grout vs Cement Grout & Tile Adhesives -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/epoxy-grout-vs-cement-grout-tile-adhesives-jaipur</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/tiles/leather120_tile_06.webp</image:loc>
+      <image:title>Epoxy Grout vs Cement Grout &amp; Tile Adhesives: Preventing Hollow Tiles &amp; Leaks in Jaipur</image:title>
+    </image:image>
+  </url>
+
+  <!-- Blog 22: Kitchen Countertop Edge Profiles & Backsplash Pairing -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/kitchen-countertop-edge-profiles-backsplash-jaipur</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/quartz/specta-ice-storm-quartz-slab.webp</image:loc>
+      <image:title>Kitchen Countertop Edge Profiles &amp; Backsplash Guide: Mitered Waterfall vs Half Bullnose</image:title>
     </image:image>
   </url>
 

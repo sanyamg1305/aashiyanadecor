@@ -6080,3 +6080,195 @@ body {
     padding: 8px 14px;
   }
 }
+
+/* ==========================================================================
+   COLLAPSIBLE / SHRINKABLE FOOTER (ALL TEMPLATES)
+   ========================================================================== */
+.footer-compact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 18px 0;
+}
+
+.footer-compact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 240px;
+}
+
+.footer-compact-brand {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+
+.footer-compact-meta {
+  font-size: 0.8rem;
+  color: #9E9EAE;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.footer-compact-meta a {
+  color: #D8C290;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-compact-meta a:hover {
+  text-decoration: underline;
+}
+
+.footer-compact-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.82rem;
+}
+
+.footer-compact-nav a {
+  color: #C7C7D4;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-compact-nav a:hover {
+  color: var(--gold-light);
+}
+
+.footer-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  background: rgba(197, 160, 89, 0.12);
+  color: #E7CE98;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  flex-shrink: 0;
+}
+
+.footer-toggle-btn:hover {
+  background: rgba(197, 160, 89, 0.24);
+  border-color: #E7CE98;
+}
+
+.footer-toggle-btn i {
+  font-size: 0.72rem;
+  transition: transform 0.25s ease;
+}
+
+footer.footer-expanded .footer-toggle-btn i {
+  transform: rotate(180deg);
+}
+
+/* Light Atelier Footer overrides */
+.atelier-footer {
+  padding: 24px 0 22px;
+}
+
+.atelier-footer .footer-compact-brand {
+  font-family: var(--font-roman, var(--font-serif));
+  color: var(--stone-espresso, #2C2825);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.96rem;
+}
+
+.atelier-footer .footer-compact-meta {
+  color: var(--stone-text-muted, #6B635B);
+}
+
+.atelier-footer .footer-compact-meta a {
+  color: var(--stone-gold, #9A7B38);
+}
+
+.atelier-footer .footer-compact-nav a {
+  color: var(--stone-espresso, #2C2825);
+}
+
+.atelier-footer .footer-compact-nav a:hover {
+  color: var(--stone-gold, #9A7B38);
+}
+
+.atelier-footer .footer-toggle-btn {
+  border: 1px solid var(--stone-border, #DED6CA);
+  background: var(--stone-bg, #FAF8F5);
+  color: var(--stone-espresso, #2C2825);
+}
+
+.atelier-footer .footer-toggle-btn:hover {
+  border-color: var(--stone-gold, #9A7B38);
+  color: var(--stone-gold, #9A7B38);
+}
+
+/* Dark Site Footer compact padding */
+.site-footer.footer-is-collapsible .footer-main,
+footer#footer:not(.atelier-footer).footer-is-collapsible .footer-main {
+  padding: 10px 0 10px;
+}
+
+.site-footer.footer-expanded .footer-main,
+footer#footer:not(.atelier-footer).footer-expanded .footer-main {
+  padding: 48px 0 24px;
+}
+
+.atelier-footer.footer-expanded {
+  padding: 56px 0 32px;
+}
+
+/* Collapsed panel state */
+footer.footer-is-collapsible:not(.footer-expanded) .footer-collapsible-part {
+  max-height: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-width: 0 !important;
+  pointer-events: none;
+}
+
+footer.footer-is-collapsible .footer-collapsible-part {
+  transition: opacity 0.25s ease;
+}
+
+footer.footer-is-collapsible:not(.footer-expanded) .footer-bottom,
+footer.footer-is-collapsible:not(.footer-expanded) .atelier-footer-bottom {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+@media (max-width: 768px) {
+  .footer-compact-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+  }
+  .footer-compact-nav {
+    gap: 6px 12px;
+    font-size: 0.78rem;
+  }
+  .footer-toggle-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
