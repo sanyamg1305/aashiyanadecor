@@ -6492,3 +6492,209 @@ img, video, iframe {
     padding-right: 16px;
   }
 }
+
+/* ==========================================================================
+   ARCHITECTURAL ANIMATIONS & MICRO-INTERACTIONS (GPU-COMPOSITED)
+   ========================================================================== */
+@keyframes atelierFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes atelierMediaZoom {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes atelierAmbientFloat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes drawerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes waPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Immediate CSS-only Hero Entrances (Zero CLS) */
+.atelier-hero-content > *,
+.atelier-hero-card > *,
+.blog-hero-content > * {
+  animation: atelierFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.atelier-hero-content > *:nth-child(2),
+.atelier-hero-card > *:nth-child(2),
+.blog-hero-content > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.atelier-hero-content > *:nth-child(3),
+.atelier-hero-card > *:nth-child(3),
+.blog-hero-content > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.atelier-hero-content > *:nth-child(4),
+.atelier-hero-card > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.atelier-hero-visual img {
+  animation: atelierMediaZoom 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.atelier-vein-ribbon img {
+  animation: atelierAmbientFloat 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mobile-nav.open {
+  animation: drawerSlideDown 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-Triggered Staggered Reveals */
+.reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Luxury CTA Sheen & Tactile Hover */
+.atelier-btn-espresso,
+.btn-gold,
+.btn-header-quote {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              background-color 0.25s ease,
+              color 0.25s ease;
+}
+
+.atelier-btn-espresso::after,
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.atelier-btn-espresso:hover::after,
+.btn-gold:hover::after {
+  left: 140%;
+}
+
+.atelier-btn-espresso:hover,
+.btn-gold:hover,
+.btn-header-quote:hover {
+  transform: translateY(-2px);
+}
+
+/* Card & Image Micro-Interactions */
+.atelier-card,
+.atelier-service-card,
+.blog-card,
+.tile-card,
+.post-nav-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+}
+
+.atelier-card:hover,
+.atelier-service-card:hover,
+.blog-card:hover,
+.tile-card:hover,
+.post-nav-card:hover {
+  transform: translateY(-4px);
+}
+
+.atelier-card-media,
+.blog-card-media,
+.post-featured-media {
+  overflow: hidden;
+}
+
+.atelier-card-media img,
+.blog-card-media img,
+.tile-card img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-card:hover .atelier-card-media img,
+.blog-card:hover .blog-card-media img,
+.tile-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Subtle WhatsApp Pulse */
+.whatsapp-float {
+  animation: waPulseRing 2.8s infinite;
+}
+
+/* Shrinkable Footer Smooth Expand */
+footer.footer-expanded .footer-collapsible-part {
+  animation: atelierFadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

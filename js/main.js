@@ -455,6 +455,57 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
+
+  /* --- Scroll-Triggered Staggered Reveal Animations (Zero-CLS) --- */
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const revealSelectors = [
+      '.atelier-section-header',
+      '.atelier-manifesto',
+      '.atelier-monolith',
+      '.atelier-card',
+      '.atelier-service-card',
+      '.blog-card',
+      '.tile-card',
+      '.post-cta-banner',
+      '.post-nav-card',
+      '.sidebar-widget',
+      '.post-callout',
+      'details'
+    ];
+    const targets = document.querySelectorAll(revealSelectors.join(', '));
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const toObserve = [];
+
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > vh * 0.94) {
+        // Stagger siblings inside the same grid/container
+        const parent = el.parentElement;
+        if (parent) {
+          const idx = Array.prototype.indexOf.call(parent.children, el);
+          const delay = Math.min(Math.max(idx, 0) % 4, 3) * 70;
+          el.style.setProperty('--reveal-delay', `${delay}ms`);
+        }
+        el.classList.add('reveal-pending');
+        toObserve.push(el);
+      }
+    });
+
+    if (toObserve.length) {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            entry.target.classList.add('reveal-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      toObserve.forEach((el) => revealObserver.observe(el));
+    }
+  }
 });
 
 /* --- WhatsApp Form Integration --- */
