@@ -3,12 +3,12 @@
    PWA offline caching for core pages and assets
    ========================================================================== */
 
-const CACHE_NAME = 'aashiyana-cache-v5';
+const CACHE_NAME = 'aashiyana-cache-v6';
 const CORE_PRECACHE = [
   '/',
   '/blog',
   '/css/style.css?v=4.1',
-  '/js/main.js?v=4.1',
+  '/js/main.js?v=4.2',
   '/logo.svg',
   '/stone-tile-calculator-jaipur',
   '/sitemap'
@@ -41,11 +41,6 @@ self.addEventListener('fetch', (event) => {
 
   // Skip non-GET requests or external analytics/third-party domains
   if (request.method !== 'GET' || url.origin !== self.location.origin) {
-    return;
-  }
-
-  // Skip Vercel analytics endpoint
-  if (url.pathname.startsWith('/_vercel/')) {
     return;
   }
 

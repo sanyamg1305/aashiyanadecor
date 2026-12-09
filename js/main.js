@@ -513,15 +513,6 @@ function showToast(message) {
   }
 }
 
-/* --- Vercel Web Analytics Fallback Initializer --- */
-window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-if (!document.querySelector('script[src*="/_vercel/insights/script.js"]')) {
-  const vaScript = document.createElement('script');
-  vaScript.defer = true;
-  vaScript.src = '/_vercel/insights/script.js';
-  document.head.appendChild(vaScript);
-}
-
 /* --- Service Worker Registration (PWA & Offline Performance) --- */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
