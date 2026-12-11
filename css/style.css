@@ -6698,3 +6698,106 @@ footer.footer-expanded .footer-collapsible-part {
     transform: none !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   ATELIER CHROME CONSISTENCY
+   Makes inner pages (collections, blog, contact) match the homepage
+   header, footer and editorial typography.
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+  --font-serif: 'Cormorant Garamond', Garamond, Georgia, serif;
+}
+
+/* --- Light editorial page heroes (was dark gradient) --- */
+.page-hero,
+.blog-hero {
+  background: var(--stone-plaster, #F3EFEA);
+  color: var(--stone-text-main, #1E1B18);
+  border-bottom: 1px solid var(--stone-border, #E5DFD7);
+}
+
+.page-hero::before,
+.blog-hero::before {
+  background: radial-gradient(circle at 80% 20%, rgba(155, 129, 82, 0.10), transparent 55%);
+}
+
+.page-hero-title,
+.blog-hero-title {
+  font-family: var(--font-roman, 'Cinzel', Georgia, serif);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.22;
+  color: var(--stone-text-main, #1E1B18);
+}
+
+.page-hero-title span,
+.blog-hero-title span {
+  color: var(--stone-gold, #9B8152);
+  font-style: normal;
+}
+
+.page-hero-desc,
+.blog-hero-desc {
+  color: var(--stone-text-body, #4A443E);
+}
+
+/* --- Breadcrumbs --- */
+.blog-breadcrumb,
+.blog-breadcrumb a {
+  color: var(--stone-text-muted, #7D7770);
+  opacity: 1;
+}
+.blog-breadcrumb a:hover { color: var(--stone-gold, #9B8152); }
+
+.breadcrumb-bar {
+  background: var(--stone-plaster, #F3EFEA);
+  border-bottom: 1px solid var(--stone-border, #E5DFD7);
+  color: var(--stone-text-muted, #7D7770);
+}
+.breadcrumb-list a { color: var(--stone-text-muted, #7D7770); }
+.breadcrumb-list a:hover { color: var(--stone-gold, #9B8152); }
+.breadcrumb-current { color: var(--stone-text-main, #1E1B18); }
+
+/* --- Post meta pills --- */
+.post-badge {
+  background: transparent !important;
+  border: 1px solid var(--stone-gold, #9B8152);
+  color: var(--stone-gold, #9B8152) !important;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+.post-date,
+.post-read-time { color: var(--stone-text-muted, #7D7770); }
+
+/* --- Editorial headings inside legacy content --- */
+.entry-content h2, .post-content h2, .blog-content h2, .article-body h2 {
+  font-family: var(--font-serif);
+  letter-spacing: 0;
+}
+
+/* --- Keep prose readable with the new serif --- */
+.page-hero-desc, .blog-hero-desc, .post-content, .entry-content { font-family: var(--font-sans); }
+
+/* --- Legacy buttons re-skinned to atelier espresso style --- */
+.btn-gold,
+.btn-primary {
+  background: var(--stone-espresso, #241F1C) !important;
+  color: #FFFFFF !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  font-family: var(--font-sans);
+  letter-spacing: 0.06em;
+}
+.btn-gold:hover,
+.btn-primary:hover {
+  background: var(--stone-burgundy, #3D2624) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.btn-outline {
+  background: transparent !important;
+  border: 1px solid var(--stone-border, #E5DFD7) !important;
+  color: var(--stone-text-main, #1E1B18) !important;
+  border-radius: 2px !important;
+}
+.btn-outline:hover { border-color: var(--stone-gold, #9B8152) !important; color: var(--stone-gold, #9B8152) !important; }

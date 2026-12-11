@@ -160,7 +160,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'"/><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'"/><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/></noscript>
-  <link rel="stylesheet" href="css/style.min.css?v=4.3"/>
+  <link rel="stylesheet" href="css/style.min.css?v=4.7"/>
 </head>
 <body>
 
@@ -174,8 +174,8 @@
 <header id="header" class="atelier-header">
   <div class="atelier-header-inner">
     <nav class="atelier-nav-left" aria-label="Collections Navigation">
-      <a href="/#collection" class="atelier-nav-link">Collection</a>
-      <a href="/#monolith" class="atelier-nav-link">Bespoke</a>
+      <a href="/tiles" class="atelier-nav-link">Collection</a>
+      <a href="/architects-interior-designers-jaipur" class="atelier-nav-link">Bespoke</a>
       <a href="/about" class="atelier-nav-link">About</a>
     </nav>
 
@@ -185,9 +185,9 @@
     </a>
 
     <div class="atelier-nav-right">
-      <a href="/#catalog" class="atelier-nav-link">Catalog</a>
-      <a href="/#services" class="atelier-nav-link">Services</a>
-      <a href="https://wa.me/919468634597?text=Hi%20Aashiyana%20Decor%2C%20I%20am%20looking%20for%20bathroom%20tiles." target="_blank" class="atelier-nav-link" style="color: var(--stone-gold, #9A7B38);">Enquire &rarr;</a>
+      <a href="/sitemap" class="atelier-nav-link">Search</a>
+      <a href="/contact" class="atelier-nav-link">Services</a>
+      <a href="https://wa.me/919468634597?text=Hi%20Aashiyana%20Decor%2C%20I%20am%20looking%20for%20a%20stone%20or%20tile%20quote." target="_blank" class="atelier-nav-link" style="color: var(--stone-gold);">Enquire &rarr;</a>
     </div>
 
     <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
@@ -195,6 +195,7 @@
     </button>
   </div>
 
+  <!-- Mobile Drawer -->
   <div class="mobile-nav" id="mobileNav">
     <ul>
       <li><a href="/">Home</a></li>
@@ -206,6 +207,10 @@
       <li><a href="/blog">Stone &amp; Tile Blog</a></li>
       <li><a href="/contact">Contact &amp; Showroom</a></li>
     </ul>
+    <div class="mobile-nav-actions">
+      <a href="https://wa.me/919468634597" target="_blank" class="atelier-btn-espresso" style="width: 100%; text-align: center;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      <a href="tel:+919468634597" class="atelier-btn-outline" style="width: 100%; text-align: center;"><i class="fas fa-phone-alt"></i> Call +91 94686 34597</a>
+    </div>
   </div>
 </header>
 
@@ -336,55 +341,105 @@
 </main>
 
 <!-- FOOTER -->
-<footer class="atelier-footer">
-  <div class="atelier-footer-inner">
+<footer class="atelier-footer" id="footer">
+  <div class="atelier-footer-container">
     <div class="atelier-footer-grid">
+      <!-- Col 1: Atelier Brand & Manifesto -->
       <div class="atelier-footer-col">
-        <a href="/" class="atelier-footer-logo">Aashiyana Decor</a>
-        <p class="atelier-footer-tagline">Architectural Stone, Italian Marble, Rajasthan Granite &amp; Designer Tile Atelier in Jaipur since 2005.</p>
-        <div class="atelier-footer-social">
-          <a href="https://wa.me/919468634597" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-          <a href="https://instagram.com/aashiyanadecor" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://maps.google.com/?q=Aashiyana+Decor+Mansarovar+Jaipur" target="_blank" aria-label="Google Maps"><i class="fas fa-map-marker-alt"></i></a>
+        <div class="atelier-footer-brand">
+          <span class="atelier-brand-logo">Aashiyana Decor</span>
+          <span class="atelier-brand-sub">Jaipur &middot; Estd. 2005</span>
+        </div>
+        <p class="atelier-footer-desc">
+          Jaipur's premier stone atelier and direct supplier of imported Italian marble, Rajasthan gangsaw granite, high-performance vitrified tiles, and authorized Specta Quartz slabs. Every slab carries its own story.
+        </p>
+        <div class="atelier-footer-badges">
+          <span class="atelier-badge-pill">Authorized Specta Quartz</span>
+          <span class="atelier-badge-pill">Rajasthan Gangsaw Granite</span>
+          <span class="atelier-badge-pill">Italian Marble Stockyard</span>
         </div>
       </div>
 
+      <!-- Col 2: Curated Stones -->
       <div class="atelier-footer-col">
-        <h4 class="atelier-footer-heading">Collections</h4>
+        <h4 class="atelier-footer-heading">Curated Stones</h4>
         <ul class="atelier-footer-links">
-          <li><a href="/tiles">Vitrified Floor Tiles</a></li>
-          <li><a href="/bathroom-tiles-jaipur">Bathroom Tiles</a></li>
-          <li><a href="/wooden-tiles-flooring-jaipur">Wooden Finish Tiles</a></li>
-          <li><a href="/granite">Rajasthan Granite Slabs</a></li>
-          <li><a href="/marble">Imported Italian Marble</a></li>
+          <li><a href="/statuario-marble-jaipur">Statuario Extra Marble</a></li>
+          <li><a href="/black-galaxy-granite-jaipur">Black Galaxy Granite</a></li>
+          <li><a href="/steel-grey-granite-jaipur">Steel Grey Granite</a></li>
+          <li><a href="/specta-gold-rush-quartz">Specta Gold Rush Quartz</a></li>
+          <li><a href="/bathroom-tiles-jaipur">Bathroom Designer Tiles</a></li>
+          <li><a href="/wooden-tiles-flooring-jaipur">Wooden Finish Planks</a></li>
         </ul>
       </div>
 
+      <!-- Col 3: Architectural Surfaces -->
       <div class="atelier-footer-col">
         <h4 class="atelier-footer-heading">Surfaces &amp; Guides</h4>
         <ul class="atelier-footer-links">
-          <li><a href="/tile-store-jaipur">Tile Store Jaipur Guide</a></li>
+          <li><a href="/sitemap">Site Directory &amp; Index</a></li>
+          <li><a href="/stone-comparison-jaipur">Stone Comparison Engine</a></li>
+          <li><a href="/kitchen-countertop-jaipur">Kitchen Countertops Jaipur</a></li>
+          <li><a href="/makrana-marble-jaipur">Makrana Marble Jaipur</a></li>
+          <li><a href="/stairs-granite-jaipur">Staircase Granite Jaipur</a></li>
+          <li><a href="/kota-stone-price-jaipur">Kota Stone Jaipur Guide</a></li>
           <li><a href="/stone-tile-calculator-jaipur">Stone Area Calculator</a></li>
-          <li><a href="/specta-quartz-jaipur">Specta Quartz in Jaipur</a></li>
+          <li><a href="/nano-white-countertop-price-jaipur">Nano White Countertops</a></li>
+          <li><a href="/wooden-tiles-flooring-jaipur">Wooden Finish Tiles</a></li>
           <li><a href="/kishangarh-marble-vs-jaipur">Kishangarh vs Jaipur Marble</a></li>
-          <li><a href="/blog/epoxy-grout-vs-cement-grout-tile-adhesives-jaipur">Epoxy Grout &amp; Tile Adhesives</a></li>
+          <li><a href="/italian-marble-vs-indian-marble-jaipur">Italian vs Indian Marble</a></li>
+          <li><a href="/stone-tile-store-mansarovar-jaipur">Mansarovar Stone Showroom</a></li>
+          <li><a href="/marble-granite-tiles-vaishali-nagar-jaipur">Vaishali Nagar Project Desk</a></li>
+          <li><a href="/marble-granite-tiles-jagatpura-jaipur">Jagatpura Project Desk</a></li>
+          <li><a href="/granite-marble-tiles-ajmer-road-jaipur">Ajmer Road Project Desk</a></li>
+          <li><a href="/marble-granite-tiles-malviya-nagar-jaipur">Malviya Nagar Project Desk</a></li>
+          <li><a href="/marble-granite-tiles-c-scheme-jaipur">C-Scheme Project Desk</a></li>
+          <li><a href="/specta-quartz-jaipur">Specta Quartz in Jaipur</a></li>
+          <li><a href="/italian-marble-price-jaipur">Italian Marble Jaipur Guide</a></li>
+          <li><a href="/granite-price-jaipur">Granite Slabs in Jaipur</a></li>
+          <li><a href="/vitrified-tiles-price-jaipur">Vitrified Tiles Jaipur Guide</a></li>
+          <li><a href="/elevation-stone-cladding-jaipur">Elevation Stone Cladding</a></li>
+          <li><a href="/stone-care-stain-removal-guide-jaipur">Stone Care &amp; Stain Guide</a></li>
+          <li><a href="/tile-store-jaipur">Tile Store Jaipur Guide</a></li>
+          <li><a href="/architects-interior-designers-jaipur">Architects &amp; Trade Desk</a></li>
         </ul>
       </div>
 
+      <!-- Col 4: Showroom & Desk -->
       <div class="atelier-footer-col">
         <h4 class="atelier-footer-heading">Showroom &amp; Stockyard</h4>
-        <p class="atelier-footer-address">
+        <p class="atelier-footer-contact-line">
+          <strong>Aashiyana Decor</strong><br/>
           Plot No. 8, Opp. Metro Pillar No. 30,<br/>
-          Gopalpura Bypass Road, Mansarovar,<br/>
-          Jaipur, Rajasthan 302020<br/>
-          India
+          Gopalpura Bypass, Mansarovar,<br/>
+          Jaipur, Rajasthan 302020
         </p>
+        <p class="atelier-footer-contact-line">
+          <strong>Hours:</strong> Mon - Sat: 9:00 AM - 8:00 PM<br/>
+          <em>(Sunday visits by appointment)</em>
+        </p>
+        <p class="atelier-footer-contact-line">
+          <strong>Stone Desk:</strong><br/>
+          <a href="tel:+919468634597">+91 94686 34597</a> &middot; <a href="tel:+919314021950">+91 93140 21950</a>
+        </p>
+        <a href="https://wa.me/919468634597?text=Hi%20Aashiyana%20Decor%2C%20I%20am%20looking%20for%20a%20stone%20or%20tile%20quote." target="_blank" class="atelier-btn-espresso" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; font-size: 0.8rem; margin-top: 8px;">
+          <i class="fab fa-whatsapp"></i> Chat with Stone Specialist &rarr;
+        </a>
       </div>
     </div>
 
+    <!-- Atelier Footer Bottom -->
     <div class="atelier-footer-bottom">
-      <p>&copy; 2026 Aashiyana Decor. All rights reserved.</p>
-      <p class="atelier-footer-phone">Direct Trade Desk: <a href="tel:+919468634597">+91 94686 34597</a></p>
+      <div class="atelier-footer-bottom-left">
+        <span>GSTIN: <strong>08ADGPG4545H1ZL</strong></span>
+        <span class="sep">&middot;</span>
+        <span>&copy; 2005-2026 Aashiyana Decor. All rights reserved.</span>
+        <span class="sep">&middot;</span>
+        <a href="/blog">Stone Journal</a>
+      </div>
+      <div class="atelier-footer-motto">
+        "Every slab carries its own story."
+      </div>
     </div>
   </div>
 </footer>
