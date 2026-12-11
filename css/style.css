@@ -6700,15 +6700,15 @@ footer.footer-expanded .footer-collapsible-part {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   ATELIER CHROME CONSISTENCY
-   Makes inner pages (collections, blog, contact) match the homepage
-   header, footer and editorial typography.
+   SITE-WIDE ATELIER CHROME & TYPOGRAPHY
+   Header, footer, page banners and buttons follow the homepage design.
+   Loaded at the end of the main stylesheet so it wins over legacy rules.
    ══════════════════════════════════════════════════════════════════ */
 :root {
   --font-serif: 'Cormorant Garamond', Garamond, Georgia, serif;
 }
 
-/* --- Light editorial page heroes (was dark gradient) --- */
+/* --- Light editorial page heroes (was a dark gradient) --- */
 .page-hero,
 .blog-hero {
   background: var(--stone-plaster, #F3EFEA);
@@ -6775,10 +6775,10 @@ footer.footer-expanded .footer-collapsible-part {
   letter-spacing: 0;
 }
 
-/* --- Keep prose readable with the new serif --- */
+/* --- Prose stays in the sans face --- */
 .page-hero-desc, .blog-hero-desc, .post-content, .entry-content { font-family: var(--font-sans); }
 
-/* --- Legacy buttons re-skinned to atelier espresso style --- */
+/* --- Legacy buttons re-skinned to the atelier espresso style --- */
 .btn-gold,
 .btn-primary {
   background: var(--stone-espresso, #241F1C) !important;
@@ -6800,4 +6800,91 @@ footer.footer-expanded .footer-collapsible-part {
   color: var(--stone-text-main, #1E1B18) !important;
   border-radius: 2px !important;
 }
-.btn-outline:hover { border-color: var(--stone-gold, #9B8152) !important; color: var(--stone-gold, #9B8152) !important; }
+.btn-outline:hover {
+  border-color: var(--stone-gold, #9B8152) !important;
+  color: var(--stone-gold, #9B8152) !important;
+}
+
+/* --- Phone: drawer clears the fixed bottom bar, brand fits the row --- */
+@media (max-width: 991px) {
+  .atelier-header .mobile-nav {
+    max-height: calc(100vh - 140px);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    background: var(--stone-bg, #FAF8F5);
+  }
+}
+
+@media (max-width: 480px) {
+  .atelier-brand-logo {
+    font-size: 1.1rem;
+    letter-spacing: 0.16em;
+  }
+  .atelier-brand-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+  .atelier-topbar {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* --- Footer service-area rows (wide coverage links) --- */
+.atelier-footer-areas {
+  border-top: 1px solid var(--stone-border, #E5DFD7);
+  margin-top: 40px;
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.atelier-footer-area-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: 0.84rem;
+  line-height: 1.9;
+  color: var(--stone-text-muted, #7D7770);
+}
+
+.atelier-footer-area-label {
+  font-family: var(--font-roman, 'Cinzel', Georgia, serif);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone-text-main, #1E1B18);
+  margin-right: 14px;
+  flex: 0 0 auto;
+}
+
+.atelier-footer-area-row a,
+.atelier-footer-area-row > span:not(.atelier-footer-area-label) {
+  color: var(--stone-text-muted, #7D7770);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.atelier-footer-area-row a:hover {
+  color: var(--stone-gold, #9B8152);
+}
+
+.atelier-footer-area-row > :not(.atelier-footer-area-label)::after {
+  content: '·';
+  margin: 0 9px;
+  color: #C9C1B4;
+}
+
+.atelier-footer-area-row > :last-child::after {
+  content: none;
+}
+
+@media (max-width: 480px) {
+  .atelier-footer-area-label {
+    flex: 0 0 100%;
+    margin: 0 0 4px;
+  }
+  .atelier-footer-area-row {
+    font-size: 0.8rem;
+  }
+}
