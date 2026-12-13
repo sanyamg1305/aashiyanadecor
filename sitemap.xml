@@ -733,4 +733,52 @@
     </image:image>
   </url>
 
+  <!-- City Desk: Ajmer -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/marble-granite-tiles-ajmer</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/granite/GalaxyBlack.webp</image:loc>
+      <image:title>Marble, Granite &amp; Tiles in Ajmer - Aashiyana Decor</image:title>
+    </image:image>
+  </url>
+
+  <!-- City Desk: Kota -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/marble-granite-tiles-kota</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/granite/GalaxyBlack.webp</image:loc>
+      <image:title>Marble, Granite &amp; Tiles in Kota - Aashiyana Decor</image:title>
+    </image:image>
+  </url>
+
+  <!-- City Desk: Jodhpur -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/marble-granite-tiles-jodhpur</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/granite/GalaxyBlack.webp</image:loc>
+      <image:title>Marble, Granite &amp; Tiles in Jodhpur - Aashiyana Decor</image:title>
+    </image:image>
+  </url>
+
+  <!-- City Desk: Udaipur -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/marble-granite-tiles-udaipur</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/granite/GalaxyBlack.webp</image:loc>
+      <image:title>Marble, Granite &amp; Tiles in Udaipur - Aashiyana Decor</image:title>
+    </image:image>
+  </url>
+
 </urlset>
