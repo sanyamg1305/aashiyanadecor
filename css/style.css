@@ -3019,6 +3019,10 @@ footer {
   max-width: 100%;
   overflow-x: hidden;
   position: relative;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .blog-card-meta {
@@ -3482,6 +3486,7 @@ footer {
 
 @media (max-width: 680px) {
   .blog-grid { grid-template-columns: 1fr; }
+  .blog-card-body { padding: 20px; }
   .blog-hero-title { font-size: 1.85rem; }
   .post-title { font-size: 1.7rem; }
   .post-nav-links { grid-template-columns: 1fr; }
