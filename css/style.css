@@ -5107,10 +5107,10 @@ body {
   --stone-border-light: #ECE7DF;
   --stone-text-main: #1E1B18;
   --stone-text-body: #4A443E;
-  --stone-text-muted: #7D7770;
+  --stone-text-muted: #6B655F;
   --stone-espresso: #241F1C;
   --stone-burgundy: #3D2624;
-  --stone-gold: #9B8152;
+  --stone-gold: #806438;
   
   --font-roman: 'Cinzel', Georgia, 'Times New Roman', serif;
   --font-editorial: 'Cormorant Garamond', Garamond, Georgia, serif;
@@ -6737,7 +6737,7 @@ footer.footer-expanded .footer-collapsible-part {
 
 .page-hero-title span,
 .blog-hero-title span {
-  color: var(--stone-gold, #9B8152);
+  color: var(--stone-gold, #806438);
   font-style: normal;
 }
 
@@ -6749,30 +6749,30 @@ footer.footer-expanded .footer-collapsible-part {
 /* --- Breadcrumbs --- */
 .blog-breadcrumb,
 .blog-breadcrumb a {
-  color: var(--stone-text-muted, #7D7770);
+  color: var(--stone-text-muted, #6B655F);
   opacity: 1;
 }
-.blog-breadcrumb a:hover { color: var(--stone-gold, #9B8152); }
+.blog-breadcrumb a:hover { color: var(--stone-gold, #806438); }
 
 .breadcrumb-bar {
   background: var(--stone-plaster, #F3EFEA);
   border-bottom: 1px solid var(--stone-border, #E5DFD7);
-  color: var(--stone-text-muted, #7D7770);
+  color: var(--stone-text-muted, #6B655F);
 }
-.breadcrumb-list a { color: var(--stone-text-muted, #7D7770); }
-.breadcrumb-list a:hover { color: var(--stone-gold, #9B8152); }
+.breadcrumb-list a { color: var(--stone-text-muted, #6B655F); }
+.breadcrumb-list a:hover { color: var(--stone-gold, #806438); }
 .breadcrumb-current { color: var(--stone-text-main, #1E1B18); }
 
 /* --- Post meta pills --- */
 .post-badge {
   background: transparent !important;
-  border: 1px solid var(--stone-gold, #9B8152);
-  color: var(--stone-gold, #9B8152) !important;
+  border: 1px solid var(--stone-gold, #806438);
+  color: var(--stone-gold, #806438) !important;
   font-weight: 600;
   letter-spacing: 1.2px;
 }
 .post-date,
-.post-read-time { color: var(--stone-text-muted, #7D7770); }
+.post-read-time { color: var(--stone-text-muted, #6B655F); }
 
 /* --- Editorial headings inside legacy content --- */
 .entry-content h2, .post-content h2, .blog-content h2, .article-body h2 {
@@ -6806,8 +6806,8 @@ footer.footer-expanded .footer-collapsible-part {
   border-radius: 2px !important;
 }
 .btn-outline:hover {
-  border-color: var(--stone-gold, #9B8152) !important;
-  color: var(--stone-gold, #9B8152) !important;
+  border-color: var(--stone-gold, #806438) !important;
+  color: var(--stone-gold, #806438) !important;
 }
 
 /* --- Phone: drawer clears the fixed bottom bar, brand fits the row --- */
@@ -6850,7 +6850,7 @@ footer.footer-expanded .footer-collapsible-part {
   align-items: baseline;
   font-size: 0.84rem;
   line-height: 1.9;
-  color: var(--stone-text-muted, #7D7770);
+  color: var(--stone-text-muted, #6B655F);
 }
 
 .atelier-footer-area-label {
@@ -6865,13 +6865,13 @@ footer.footer-expanded .footer-collapsible-part {
 
 .atelier-footer-area-row a,
 .atelier-footer-area-row > span:not(.atelier-footer-area-label) {
-  color: var(--stone-text-muted, #7D7770);
+  color: var(--stone-text-muted, #6B655F);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .atelier-footer-area-row a:hover {
-  color: var(--stone-gold, #9B8152);
+  color: var(--stone-gold, #806438);
 }
 
 .atelier-footer-area-row > :not(.atelier-footer-area-label)::after {
