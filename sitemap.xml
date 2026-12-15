@@ -889,4 +889,52 @@
     </image:image>
   </url>
 
+  <!-- Guide: Flooring Cost in Jaipur (2026) -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/flooring-cost-jaipur-tile-marble-granite</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/tiles/leather120_tile_06.webp</image:loc>
+      <image:title>Flooring Cost in Jaipur (2026): Tiles, Marble and Granite per Sq.Ft.</image:title>
+    </image:image>
+  </url>
+
+  <!-- Guide: Vitrified vs Ceramic Tiles -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/vitrified-vs-ceramic-tiles-jaipur</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/tiles/syncstone_tile_04.webp</image:loc>
+      <image:title>Vitrified vs Ceramic Tiles in Jaipur: Which Is Better for Your Home?</image:title>
+    </image:image>
+  </url>
+
+  <!-- Guide: Marble vs Granite Flooring -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/marble-vs-granite-flooring-jaipur</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/marble/statuario-extra-marble-slab-jaipur.webp</image:loc>
+      <image:title>Marble vs Granite Flooring in Jaipur: Cost, Care and Which Lasts Longer</image:title>
+    </image:image>
+  </url>
+
+  <!-- Guide: Stone Finishes Explained -->
+  <url>
+    <loc>https://www.aashiyanadecor.in/blog/stone-finishes-polished-honed-flamed-jaipur</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.aashiyanadecor.in/images/granite/steel-grey-granite-slab-500x500.webp</image:loc>
+      <image:title>Stone Finishes Explained: Polished, Honed, Lapato and Flamed for Jaipur Homes</image:title>
+    </image:image>
+  </url>
+
 </urlset>
