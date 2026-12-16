@@ -4156,6 +4156,9 @@ body {
   color: #D8C290;
   text-decoration: none;
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .footer-compact-meta a:hover {
@@ -4174,6 +4177,9 @@ body {
   color: #C7C7D4;
   text-decoration: none;
   transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .footer-compact-nav a:hover {
