@@ -6208,7 +6208,7 @@ footer.footer-expanded .footer-toggle-btn i {
 }
 
 .atelier-footer .footer-compact-meta a {
-  color: var(--stone-gold, #9A7B38);
+  color: var(--stone-gold, #806438);
 }
 
 .atelier-footer .footer-compact-nav a {
@@ -6216,7 +6216,7 @@ footer.footer-expanded .footer-toggle-btn i {
 }
 
 .atelier-footer .footer-compact-nav a:hover {
-  color: var(--stone-gold, #9A7B38);
+  color: var(--stone-gold, #806438);
 }
 
 .atelier-footer .footer-toggle-btn {
@@ -6226,8 +6226,8 @@ footer.footer-expanded .footer-toggle-btn i {
 }
 
 .atelier-footer .footer-toggle-btn:hover {
-  border-color: var(--stone-gold, #9A7B38);
-  color: var(--stone-gold, #9A7B38);
+  border-color: var(--stone-gold, #806438);
+  color: var(--stone-gold, #806438);
 }
 
 /* Dark Site Footer compact padding */
@@ -6315,12 +6315,12 @@ footer.footer-is-collapsible:not(.footer-expanded) .atelier-footer-bottom {
 }
 
 .atelier-breadcrumb a:hover {
-  color: var(--stone-gold, #9A7B38);
+  color: var(--stone-gold, #806438);
   text-decoration: underline;
 }
 
 .atelier-breadcrumb span[aria-current="page"] {
-  color: var(--stone-gold, #9A7B38);
+  color: var(--stone-gold, #806438);
   font-weight: 600;
 }
 
@@ -6414,7 +6414,7 @@ footer.footer-is-collapsible:not(.footer-expanded) .atelier-footer-bottom {
 }
 
 .sidebar-links a:hover {
-  color: #9A7B38;
+  color: #806438;
 }
 
 /* Global Mobile Ergonomics & Zero Horizontal Overflow */
