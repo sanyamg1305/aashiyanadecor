@@ -17,7 +17,7 @@
   
   --gold: #111111;
   --gold-rgb: 17, 17, 17;
-  --gold-light: #707072;
+  --gold-light: #6B655F;
   --gold-pale: #F5F5F5;
   --gold-dark: #111111;
 
@@ -29,8 +29,8 @@
 
   --text-main: #111111;
   --text-body: #444446;
-  --text-muted: #707072;
-  --text-light: #8D8D8D;
+  --text-muted:#6B655F;
+  --text-light:#6B655F;
   --text-white: #FFFFFF;
 
   --border-subtle: #E5E5E5;
@@ -136,7 +136,7 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #25D366;
+  background: #0B7A5E;
   color: #FFFFFF;
   padding: 12px 18px;
   border-radius: var(--radius-full);
@@ -2219,7 +2219,7 @@ section {
 }
 
 .btn-submit-wa {
-  background: #25D366;
+  background: #0B7A5E;
   color: #FFFFFF;
   padding: 13px;
   border-radius: var(--radius-sm);
@@ -2233,7 +2233,7 @@ section {
 }
 
 .btn-submit-wa:hover {
-  background: #1EBE5D;
+  background: #09634B;
   transform: translateY(-2px);
   box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
 }
@@ -2747,7 +2747,7 @@ footer {
 }
 
 .toast-notice i {
-  color: #25D366;
+  color: #0B7A5E;
   font-size: 1.2rem;
 }
 
@@ -3511,7 +3511,7 @@ footer {
   
   --gold: #111111;
   --gold-rgb: 17, 17, 17;
-  --gold-light: #707072;
+  --gold-light: #6B655F;
   --gold-pale: #F5F5F5;
   --gold-dark: #111111;
 
@@ -3523,8 +3523,8 @@ footer {
 
   --text-main: #111111;
   --text-body: #444446;
-  --text-muted: #707072;
-  --text-light: #8D8D8D;
+  --text-muted:#6B655F;
+  --text-light:#6B655F;
   --text-white: #FFFFFF;
 
   --border-subtle: #E5E5E5;
@@ -4468,8 +4468,8 @@ footer {
   --nike-gray-bg: #F5F5F5;
   --nike-gray-card: #F7F7F7;
   --nike-gray-border: #E5E5E5;
-  --nike-gray-text: #707072;
-  --nike-gray-subtle: #8D8D8D;
+  --nike-gray-text: #6B655F;
+  --nike-gray-subtle: #6B655F;
   --nike-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --nike-radius: 8px;
   --nike-pill: 9999px;
