@@ -4910,3 +4910,20 @@ footer.footer-expanded .footer-collapsible-part {
     font-size: 0.8rem;
   }
 }
+
+/* Inline SVG icons (replace Font Awesome) */
+.fa-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  line-height: 1;
+  vertical-align: -0.125em;
+}
+
+.fa-svg svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  display: block;
+}

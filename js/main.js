@@ -287,10 +287,10 @@ document.addEventListener('DOMContentLoaded', () => {
     reviews.forEach(r => {
       const card = document.createElement('div');
       card.className = 'testi-card';
-      const starsHtml = Array.from({length: 5}, (_, i) => `<i class="${i < r.stars ? 'fas' : 'far'} fa-star"></i>`).join('');
+      const starsHtml = Array.from({length: 5}, (_, i) => `<i class="fa-svg" aria-hidden="true"><svg focusable="false"><use href="#${i < r.stars ? 'i-star' : 'i-star-r'}"></use></svg></i>`).join('');
 
       card.innerHTML = `
-        <span class="testi-badge"><i class="fas fa-certificate"></i> ${r.badge || 'Verified Client'}</span>
+        <span class="testi-badge"><i class="fa-svg" aria-hidden="true"><svg focusable="false"><use href="#i-certificate"></use></svg></i> ${r.badge || 'Verified Client'}</span>
         <div class="testi-stars">${starsHtml}</div>
         <p class="testi-text">"${r.text}"</p>
         <div class="testi-author">
@@ -425,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <button type="button" class="footer-toggle-btn" aria-expanded="false">
           <span class="footer-toggle-label">Full Directory &amp; Showroom Info</span>
-          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+          <i class="fa-svg" aria-hidden="true"><svg focusable="false"><use href="#i-chevron-down"></use></svg></i>
         </button>
       `;
 
