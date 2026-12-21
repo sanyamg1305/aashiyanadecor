@@ -410,11 +410,18 @@
           <span>Estimated Coverage Equivalent:</span>
           <strong id="calcUnitNote">Approx. 3 jumbo slabs / 11 boxes</strong>
         </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span>Est. Polymer Adhesive (20 kg bags):</span>
+          <strong id="calcAdhesiveNote">Approx. 5 bags (~35 sq.ft./bag)</strong>
+        </div>
       </div>
 
       <!-- PRINT & WHATSAPP ACTION BUTTONS -->
       <div id="calcActionsRow" style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
-        <a id="calcWaBtn" href="#" target="_blank" class="atelier-btn-espresso" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-width: 250px; padding: 14px 20px; font-size: 0.92rem; text-decoration: none;" rel="noopener">
+        <button type="button" id="calcAddRoomBtn" class="atelier-btn-outline" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 18px; font-size: 0.9rem; cursor: pointer; background: #fff;">
+          + Add to Project BOQ
+        </button>
+        <a id="calcWaBtn" href="#" target="_blank" class="atelier-btn-espresso" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-width: 240px; padding: 14px 20px; font-size: 0.92rem; text-decoration: none;" rel="noopener">
           <i class="fa-svg" aria-hidden="true"><svg focusable="false"><use href="#i-whatsapp-b"></use></svg></i> WhatsApp for Live Stockyard Quote &rarr;
         </a>
         <button type="button" onclick="window.print()" class="atelier-btn-outline" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; font-size: 0.92rem; cursor: pointer; background: #fff;">
@@ -432,6 +439,35 @@
       <p style="font-size: 0.78rem; color: var(--stone-text-muted); margin-top: 10px; text-align: center;">
         Includes local dry-lay inspection support at Gopalpura Bypass. Contact our desk for live lot quotes.
       </p>
+    </div>
+
+    <!-- MULTI-ROOM PROJECT BOQ LIST -->
+    <div id="boqPanel" style="display: none; margin-top: 28px; border: 1px solid var(--stone-border); border-radius: 4px; padding: 22px; background: #FAF8F5;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+        <h2 style="font-family: var(--font-roman); font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stone-espresso); margin: 0;">Multi-Room Project BOQ</h2>
+        <button type="button" id="boqClearBtn" style="background: transparent; border: 1px solid var(--stone-border); padding: 5px 12px; font-size: 0.78rem; border-radius: 2px; cursor: pointer; color: var(--stone-text-muted);">Clear All</button>
+      </div>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--stone-border); color: var(--stone-espresso);">
+              <th style="padding: 8px;">Room / Area</th>
+              <th style="padding: 8px;">Material</th>
+              <th style="padding: 8px;">Net</th>
+              <th style="padding: 8px;">With Buffer</th>
+              <th style="padding: 8px;">Est. Qty</th>
+              <th style="padding: 8px;"></th>
+            </tr>
+          </thead>
+          <tbody id="boqBody"></tbody>
+        </table>
+      </div>
+      <div id="boqTotals" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--stone-border); display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.9rem; color: var(--stone-espresso);"></div>
+      <div style="margin-top: 16px;">
+        <a id="boqWaBtn" href="#" target="_blank" rel="noopener" class="atelier-btn-espresso" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 20px; font-size: 0.9rem; text-decoration: none;">
+          <i class="fa-svg" aria-hidden="true"><svg focusable="false"><use href="#i-whatsapp-b"></use></svg></i> Send Full Project BOQ on WhatsApp &rarr;
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -634,7 +670,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const netAreaDisplay = document.getElementById('calcNetArea');
   const bufferAreaDisplay = document.getElementById('calcBufferArea');
   const unitNoteDisplay = document.getElementById('calcUnitNote');
+  const adhesiveNoteDisplay = document.getElementById('calcAdhesiveNote');
   const waBtn = document.getElementById('calcWaBtn');
+  const addRoomBtn = document.getElementById('calcAddRoomBtn');
+  const boqPanel = document.getElementById('boqPanel');
+  const boqBody = document.getElementById('boqBody');
+  const boqTotals = document.getElementById('boqTotals');
+  const boqWaBtn = document.getElementById('boqWaBtn');
+  const boqClearBtn = document.getElementById('boqClearBtn');
+  const boqItems = [];
+
+  function estimateUnits(matVal, totalArea) {
+    if (matVal === 'vitrified_tiles' || matVal === 'wooden_tiles') {
+      const boxes = Math.ceil(totalArea / 15.5);
+      return { type: 'boxes', count: boxes, label: boxes + ' box' + (boxes === 1 ? '' : 'es') };
+    }
+    const slabs = Math.max(1, Math.ceil(totalArea / 50));
+    return { type: 'slabs', count: slabs, label: slabs + ' slab' + (slabs === 1 ? '' : 's') };
+  }
 
   function calculate() {
     const area = parseFloat(areaInput.value) || 0;
@@ -652,12 +705,18 @@ document.addEventListener('DOMContentLoaded', () => {
     totalDisplay.textContent = area > 0 ? (totalArea.toLocaleString('en-IN') + ' sq.ft.') : 'Enter Area Above';
 
     if (area > 0) {
-      if (matVal === 'vitrified_tiles' || matVal === 'wooden_tiles') {
-        const boxes = Math.ceil(totalArea / 15.5);
-        unitNoteDisplay.textContent = 'Approx. ' + boxes + ' tile box' + (boxes === 1 ? '' : 'es') + ' (15.5 sq.ft./box)';
-      } else {
-        const slabs = Math.max(1, Math.ceil(totalArea / 50));
-        unitNoteDisplay.textContent = 'Approx. ' + slabs + ' jumbo slab' + (slabs === 1 ? '' : 's') + ' (~50 sq.ft./slab)';
+      const est = estimateUnits(matVal, totalArea);
+      unitNoteDisplay.textContent = est.type === 'boxes'
+        ? ('Approx. ' + est.label + ' (15.5 sq.ft./box)')
+        : ('Approx. ' + est.label + ' (~50 sq.ft./slab)');
+
+      if (adhesiveNoteDisplay) {
+        if (est.type === 'boxes') {
+          const bags = Math.max(1, Math.ceil(totalArea / 35));
+          adhesiveNoteDisplay.textContent = 'Approx. ' + bags + ' bag' + (bags === 1 ? '' : 's') + ' (~35 sq.ft./bag)';
+        } else {
+          adhesiveNoteDisplay.textContent = 'Varies by mortar/adhesive spec (confirm on site)';
+        }
       }
 
       const waText = encodeURIComponent(
@@ -665,13 +724,15 @@ document.addEventListener('DOMContentLoaded', () => {
         '- Application: ' + appName + '\n' +
         '- Material: ' + matName + '\n' +
         '- Net Area: ' + area + ' sq.ft.\n' +
-        '- Total with ' + pctLabel + '% cutting buffer: ' + totalArea + ' sq.ft.\n\n' +
+        '- Total with ' + pctLabel + '% cutting buffer: ' + totalArea + ' sq.ft.\n' +
+        '- Est. Quantity: ' + est.label + '\n\n' +
         'Please share ready slab/tile availability and a live quote at your Gopalpura Bypass showroom.'
       );
       waBtn.href = 'https://wa.me/919468634597?text=' + waText;
       waBtn.onclick = null;
     } else {
       unitNoteDisplay.textContent = 'Enter area above';
+      if (adhesiveNoteDisplay) adhesiveNoteDisplay.textContent = 'Enter area above';
       waBtn.href = '#';
       waBtn.onclick = (e) => {
         e.preventDefault();
@@ -679,6 +740,94 @@ document.addEventListener('DOMContentLoaded', () => {
         areaInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
     }
+  }
+
+  function renderBOQ() {
+    if (!boqPanel || !boqBody || !boqTotals || !boqWaBtn) return;
+    if (!boqItems.length) {
+      boqPanel.style.display = 'none';
+      return;
+    }
+    boqPanel.style.display = 'block';
+    let sumNet = 0, sumTotal = 0, sumBoxes = 0, sumSlabs = 0, sumBags = 0;
+    boqBody.innerHTML = '';
+    const waLines = ['Hi Aashiyana Decor, here is my multi-room project BOQ from your calculator:'];
+
+    boqItems.forEach((item, idx) => {
+      sumNet += item.area;
+      sumTotal += item.totalArea;
+      if (item.est.type === 'boxes') {
+        sumBoxes += item.est.count;
+        sumBags += Math.max(1, Math.ceil(item.totalArea / 35));
+      } else {
+        sumSlabs += item.est.count;
+      }
+
+      const tr = document.createElement('tr');
+      tr.style.borderBottom = '1px solid var(--stone-border)';
+      tr.innerHTML =
+        '<td style="padding:8px;font-weight:600;"></td>' +
+        '<td style="padding:8px;"></td>' +
+        '<td style="padding:8px;">' + item.area + ' sq.ft.</td>' +
+        '<td style="padding:8px;">' + item.totalArea + ' sq.ft. (' + item.pctLabel + '%)</td>' +
+        '<td style="padding:8px;">~' + item.est.label + '</td>' +
+        '<td style="padding:8px;text-align:right;"><button type="button" data-idx="' + idx + '" style="background:none;border:none;color:#8B2635;cursor:pointer;font-size:0.85rem;">Remove</button></td>';
+      tr.children[0].textContent = item.appName;
+      tr.children[1].textContent = item.matName;
+      tr.querySelector('button').addEventListener('click', () => {
+        boqItems.splice(idx, 1);
+        renderBOQ();
+      });
+      boqBody.appendChild(tr);
+
+      waLines.push((idx + 1) + '. ' + item.appName + ' - ' + item.matName + ': ' + item.totalArea + ' sq.ft. incl. ' + item.pctLabel + '% (~' + item.est.label + ')');
+    });
+
+    const parts = [
+      '<span>Net Total: <strong>' + sumNet.toLocaleString('en-IN') + ' sq.ft.</strong></span>',
+      '<span>Buffered Total: <strong>' + sumTotal.toLocaleString('en-IN') + ' sq.ft.</strong></span>'
+    ];
+    if (sumBoxes > 0) parts.push('<span>Tile Boxes: <strong>~' + sumBoxes + '</strong></span>');
+    if (sumSlabs > 0) parts.push('<span>Jumbo Slabs: <strong>~' + sumSlabs + '</strong></span>');
+    if (sumBags > 0) parts.push('<span>Adhesive Bags: <strong>~' + sumBags + '</strong></span>');
+    boqTotals.innerHTML = parts.join('');
+
+    waLines.push('');
+    waLines.push('Total Buffered Area: ' + sumTotal.toLocaleString('en-IN') + ' sq.ft.');
+    if (sumBoxes > 0) waLines.push('Est. Tile Boxes: ~' + sumBoxes + ' | Est. Adhesive Bags: ~' + sumBags);
+    if (sumSlabs > 0) waLines.push('Est. Jumbo Slabs: ~' + sumSlabs);
+    waLines.push('Please confirm ready stock and live quote at Gopalpura Bypass.');
+    boqWaBtn.href = 'https://wa.me/919468634597?text=' + encodeURIComponent(waLines.join('\n'));
+  }
+
+  if (addRoomBtn) {
+    addRoomBtn.addEventListener('click', () => {
+      const area = parseFloat(areaInput.value) || 0;
+      if (area <= 0) {
+        areaInput.focus();
+        return;
+      }
+      const bufferPct = parseFloat(bufferSelect.value) || 0.08;
+      const totalArea = area + Math.round(area * bufferPct);
+      const matVal = materialSelect.value;
+      boqItems.push({
+        appName: appSelect.options[appSelect.selectedIndex].text,
+        matName: materialSelect.options[materialSelect.selectedIndex].text,
+        area: area,
+        totalArea: totalArea,
+        pctLabel: Math.round(bufferPct * 100),
+        est: estimateUnits(matVal, totalArea)
+      });
+      renderBOQ();
+      boqPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  if (boqClearBtn) {
+    boqClearBtn.addEventListener('click', () => {
+      boqItems.length = 0;
+      renderBOQ();
+    });
   }
 
   bufferSelect.addEventListener('change', calculate);
