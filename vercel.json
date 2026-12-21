@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "aashiyanadecor.vercel.app"
+        }
+      ],
+      "destination": "https://www.aashiyanadecor.in/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
