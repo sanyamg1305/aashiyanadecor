@@ -18,7 +18,7 @@
   <!-- 2. Tiles Collection -->
   <url>
     <loc>https://www.aashiyanadecor.in/tiles</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -34,7 +34,7 @@
   <!-- 3. Granite Slabs -->
   <url>
     <loc>https://www.aashiyanadecor.in/granite</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -50,7 +50,7 @@
   <!-- 4. Imported Marble -->
   <url>
     <loc>https://www.aashiyanadecor.in/marble</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -66,7 +66,7 @@
   <!-- 5. Specta Quartz -->
   <url>
     <loc>https://www.aashiyanadecor.in/quartz</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -102,7 +102,7 @@
   <!-- 8. Stone &amp; Tile Blog Hub -->
   <url>
     <loc>https://www.aashiyanadecor.in/blog</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -593,13 +593,6 @@
     </image:image>
   </url>
 
-  <!-- Blog: is-it-cheaper-to-buy-marble-in-kishangarh-or-jaipur -->
-  <url>
-    <loc>https://www.aashiyanadecor.in/blog/is-it-cheaper-to-buy-marble-in-kishangarh-or-jaipur</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
 
   <!-- Blog 16: Makrana vs Italian Marble Pooja Room & Flooring -->
   <url>
