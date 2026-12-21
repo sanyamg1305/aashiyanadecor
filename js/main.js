@@ -251,11 +251,20 @@ document.addEventListener('DOMContentLoaded', () => {
   function ensureShortlistUI() {
     if (document.getElementById('adShortlistPill')) return;
 
+    if (!document.getElementById('adShortlistStyle')) {
+      const st = document.createElement('style');
+      st.id = 'adShortlistStyle';
+      st.textContent =
+        '#adShortlistPill{position:fixed;left:24px;bottom:24px;z-index:999990;display:none;align-items:center;gap:8px;background:#2C2825;color:#FAF8F5;border:1px solid #806438;border-radius:999px;padding:11px 18px;font:600 0.85rem/1 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.22);cursor:pointer;}' +
+        '#adShortlistDrawer{position:fixed;inset:0;z-index:1000001;display:none;align-items:center;justify-content:center;background:rgba(17,17,19,0.62);padding:16px;}' +
+        '@media (max-width:768px){#adShortlistPill{left:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:10px 15px;}#adShortlistDrawer{align-items:flex-end;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));}}';
+      document.head.appendChild(st);
+    }
+
     const pill = document.createElement('button');
     pill.type = 'button';
     pill.id = 'adShortlistPill';
     pill.setAttribute('aria-label', 'Open shortlisted samples');
-    pill.style.cssText = 'position:fixed;left:16px;bottom:76px;z-index:990;display:none;align-items:center;gap:8px;background:#2C2825;color:#FAF8F5;border:1px solid #806438;border-radius:999px;padding:10px 16px;font:600 0.85rem/1 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.22);cursor:pointer;';
     document.body.appendChild(pill);
 
     const drawer = document.createElement('div');
@@ -263,7 +272,6 @@ document.addEventListener('DOMContentLoaded', () => {
     drawer.setAttribute('role', 'dialog');
     drawer.setAttribute('aria-modal', 'true');
     drawer.setAttribute('aria-label', 'Shortlisted stone and tile samples');
-    drawer.style.cssText = 'position:fixed;inset:0;z-index:1200;display:none;align-items:flex-end;justify-content:center;background:rgba(17,17,19,0.58);padding:16px;';
     drawer.innerHTML =
       '<div style="width:100%;max-width:480px;max-height:80vh;overflow-y:auto;background:#FFFFFF;border:1px solid #E5DEC9;border-radius:8px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,0.28);color:#2C2825;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5DEC9;padding-bottom:12px;margin-bottom:12px;">' +

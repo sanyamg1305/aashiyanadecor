@@ -355,6 +355,7 @@ nav a:hover::after, nav a.active::after {
 @media (max-width: 991px) {
   nav { display: none; }
   .hamburger { display: flex; }
+}
   
 
 
@@ -1502,6 +1503,7 @@ section {
 @media (max-width: 768px) {
   .cta-banner h2 { font-size: 2rem; }
   .cta-banner p { font-size: 0.94rem; }
+}
   
 
 
@@ -2629,7 +2631,8 @@ footer {
 @media (max-width: 991px) {
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
   .blog-hero-title { font-size: 2.2rem; }
-  
+}
+
 
 
 @media (max-width: 680px) {
@@ -2640,6 +2643,7 @@ footer {
   .post-nav-links { grid-template-columns: 1fr; }
   .post-cta-banner { padding: 28px 18px; }
   .post-author-box { flex-direction: column; align-items: flex-start; }
+}
 
 
 
@@ -2942,6 +2946,7 @@ footer {
   body {
     padding-bottom: 74px !important;
   }
+}
 
 
 
@@ -4300,6 +4305,7 @@ footer.footer-is-collapsible:not(.footer-expanded) .atelier-footer-bottom {
     width: 100%;
     justify-content: center;
   }
+}
 
 
 /* ==========================================================================

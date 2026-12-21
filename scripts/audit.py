@@ -104,6 +104,21 @@ for f in html_files:
         if not re.search(r'\brel=["\'][^"\']*\bnoopener\b', m.group(0), re.I):
             warnings.append(f"{f}: target=_blank without rel=noopener")
 
+    # Check inline <style> brace balance
+    for sm in re.finditer(r"<style\b[^>]*>(.*?)</style>", c, re.S | re.I):
+        css = re.sub(r"/\*.*?\*/", "", sm.group(1), flags=re.S)
+        depth = 0
+        for ch in css:
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth < 0:
+                    errors.append(f"{f}: stray closing brace in inline <style>")
+                    break
+        if depth > 0:
+            errors.append(f"{f}: {depth} unclosed brace(s) in inline <style>")
+
     # Guard against accidental price figures (no-prices policy)
     body = re.sub(r"<(style|script)[^>]*>.*?</\1>", " ", c, flags=re.S | re.I)
     if re.search(r"(?:₹|\bRs\.?\s*\d|\bINR\s*\d|\blakh\b)", body):
