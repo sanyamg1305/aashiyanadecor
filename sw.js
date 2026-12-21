@@ -3,11 +3,11 @@
    PWA offline caching for core pages and assets
    ========================================================================== */
 
-const CACHE_NAME = 'aashiyana-cache-v11';
+const CACHE_NAME = 'aashiyana-cache-v12';
 const CORE_PRECACHE = [
   '/',
   '/blog',
-  '/js/main.js?v=4.4',
+  '/js/main.js?v=4.5',
   '/logo.svg',
   '/stone-tile-calculator-jaipur',
   '/sitemap'

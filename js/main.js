@@ -162,8 +162,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightboxSub) lightboxSub.textContent = sub;
 
     if (lightboxWaBtn) {
-      const waMsg = encodeURIComponent(`Hi Aashiyana Decor, I am interested in knowing price and stock for: ${title} (${sub}).`);
+      const waMsg = encodeURIComponent(`Hi Aashiyana Decor, I am interested in availability and a quote for: ${title} (${sub}).`);
       lightboxWaBtn.href = `https://wa.me/919468634597?text=${waMsg}`;
+    }
+
+    if (typeof updateShortlistToggle === 'function') {
+      updateShortlistToggle(title, sub);
     }
 
     if (lightboxModal) {
@@ -221,6 +225,178 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'ArrowLeft') prevLightbox();
     }
   });
+
+  /* --- Persistent WhatsApp Sample Shortlist --- */
+  const SHORTLIST_KEY = 'ad_shortlist_v1';
+  let currentLightboxMeta = { title: '', sub: '' };
+
+  function loadShortlist() {
+    try {
+      const raw = localStorage.getItem(SHORTLIST_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveShortlist(items) {
+    try {
+      localStorage.setItem(SHORTLIST_KEY, JSON.stringify(items));
+    } catch (_) {
+      /* Ignore storage quota/privacy errors */
+    }
+  }
+
+  function ensureShortlistUI() {
+    if (document.getElementById('adShortlistPill')) return;
+
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.id = 'adShortlistPill';
+    pill.setAttribute('aria-label', 'Open shortlisted samples');
+    pill.style.cssText = 'position:fixed;left:16px;bottom:76px;z-index:990;display:none;align-items:center;gap:8px;background:#2C2825;color:#FAF8F5;border:1px solid #806438;border-radius:999px;padding:10px 16px;font:600 0.85rem/1 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.22);cursor:pointer;';
+    document.body.appendChild(pill);
+
+    const drawer = document.createElement('div');
+    drawer.id = 'adShortlistDrawer';
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.setAttribute('aria-label', 'Shortlisted stone and tile samples');
+    drawer.style.cssText = 'position:fixed;inset:0;z-index:1200;display:none;align-items:flex-end;justify-content:center;background:rgba(17,17,19,0.58);padding:16px;';
+    drawer.innerHTML =
+      '<div style="width:100%;max-width:480px;max-height:80vh;overflow-y:auto;background:#FFFFFF;border:1px solid #E5DEC9;border-radius:8px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,0.28);color:#2C2825;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5DEC9;padding-bottom:12px;margin-bottom:12px;">' +
+          '<h3 style="margin:0;font-size:1.05rem;letter-spacing:0.04em;text-transform:uppercase;">Sample Shortlist</h3>' +
+          '<button type="button" id="adShortlistClose" aria-label="Close shortlist" style="background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:#2C2825;">&times;</button>' +
+        '</div>' +
+        '<div id="adShortlistList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+          '<a id="adShortlistWa" href="#" target="_blank" rel="noopener" style="flex:1;min-width:200px;text-align:center;background:#1E7E45;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:0.9rem;padding:12px 16px;border-radius:4px;">Send Shortlist on WhatsApp &rarr;</a>' +
+          '<button type="button" id="adShortlistClear" style="background:#FAF8F5;color:#57534E;border:1px solid #E5DEC9;font-size:0.85rem;padding:12px 14px;border-radius:4px;cursor:pointer;">Clear</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(drawer);
+
+    pill.addEventListener('click', () => {
+      renderShortlistDrawer();
+      drawer.style.display = 'flex';
+    });
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) drawer.style.display = 'none';
+    });
+    drawer.querySelector('#adShortlistClose').addEventListener('click', () => {
+      drawer.style.display = 'none';
+    });
+    drawer.querySelector('#adShortlistClear').addEventListener('click', () => {
+      saveShortlist([]);
+      renderShortlistPill();
+      renderShortlistDrawer();
+      if (currentLightboxMeta.title) updateShortlistToggle(currentLightboxMeta.title, currentLightboxMeta.sub);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.style.display === 'flex') {
+        drawer.style.display = 'none';
+      }
+    });
+  }
+
+  function renderShortlistPill() {
+    ensureShortlistUI();
+    const pill = document.getElementById('adShortlistPill');
+    const items = loadShortlist();
+    if (!items.length) {
+      pill.style.display = 'none';
+      return;
+    }
+    pill.style.display = 'inline-flex';
+    pill.textContent = 'Shortlist (' + items.length + ')';
+  }
+
+  function renderShortlistDrawer() {
+    const listEl = document.getElementById('adShortlistList');
+    const waEl = document.getElementById('adShortlistWa');
+    const items = loadShortlist();
+    listEl.innerHTML = '';
+
+    if (!items.length) {
+      const empty = document.createElement('p');
+      empty.style.cssText = 'margin:0;color:#57534E;font-size:0.9rem;';
+      empty.textContent = 'No samples shortlisted yet. Open any tile, marble, granite, or quartz preview and tap "+ Add to Shortlist".';
+      listEl.appendChild(empty);
+      waEl.style.display = 'none';
+      return;
+    }
+
+    waEl.style.display = 'inline-block';
+    const lines = ['Hi Aashiyana Decor, I shortlisted these samples on your website:'];
+    items.forEach((it, idx) => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#FAF8F5;border:1px solid #E5DEC9;border-radius:4px;';
+      const info = document.createElement('div');
+      const strong = document.createElement('div');
+      strong.style.cssText = 'font-weight:600;font-size:0.9rem;';
+      strong.textContent = it.title;
+      const sub = document.createElement('div');
+      sub.style.cssText = 'font-size:0.8rem;color:#57534E;';
+      sub.textContent = it.sub;
+      info.appendChild(strong);
+      info.appendChild(sub);
+
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.textContent = 'Remove';
+      rm.style.cssText = 'background:none;border:none;color:#8B2635;font-size:0.8rem;cursor:pointer;white-space:nowrap;';
+      rm.addEventListener('click', () => {
+        const next = loadShortlist().filter((x) => !(x.title === it.title && x.sub === it.sub));
+        saveShortlist(next);
+        renderShortlistPill();
+        renderShortlistDrawer();
+        if (currentLightboxMeta.title) updateShortlistToggle(currentLightboxMeta.title, currentLightboxMeta.sub);
+      });
+
+      row.appendChild(info);
+      row.appendChild(rm);
+      listEl.appendChild(row);
+      lines.push((idx + 1) + '. ' + it.title + (it.sub ? ' (' + it.sub + ')' : ''));
+    });
+
+    lines.push('');
+    lines.push('Please share availability and live quotes at your Gopalpura Bypass showroom.');
+    waEl.href = 'https://wa.me/919468634597?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  function updateShortlistToggle(title, sub) {
+    currentLightboxMeta = { title: title || '', sub: sub || '' };
+    if (!lightboxWaBtn || !lightboxWaBtn.parentElement) return;
+    let btn = document.getElementById('lightboxShortlistBtn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'lightboxShortlistBtn';
+      btn.style.cssText = 'padding:10px 16px;font-size:0.85rem;font-weight:600;border-radius:4px;border:1px solid #806438;cursor:pointer;background:#FAF8F5;color:#2C2825;';
+      lightboxWaBtn.parentElement.insertBefore(btn, lightboxWaBtn);
+      btn.addEventListener('click', () => {
+        const cur = currentLightboxMeta;
+        if (!cur.title) return;
+        const items = loadShortlist();
+        const exists = items.some((x) => x.title === cur.title && x.sub === cur.sub);
+        const next = exists
+          ? items.filter((x) => !(x.title === cur.title && x.sub === cur.sub))
+          : items.concat([{ title: cur.title, sub: cur.sub }]);
+        saveShortlist(next);
+        renderShortlistPill();
+        updateShortlistToggle(cur.title, cur.sub);
+        showToast(exists ? 'Removed from your shortlist.' : 'Added to your WhatsApp shortlist.');
+      });
+    }
+    const saved = loadShortlist().some((x) => x.title === title && x.sub === sub);
+    btn.textContent = saved ? '✓ Shortlisted' : '+ Add to Shortlist';
+    btn.style.background = saved ? '#2C2825' : '#FAF8F5';
+    btn.style.color = saved ? '#FAF8F5' : '#2C2825';
+  }
+
+  renderShortlistPill();
 
   /* --- FAQ Accordion Toggle --- */
   document.querySelectorAll('.faq-question').forEach(btn => {
