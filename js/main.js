@@ -80,45 +80,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* --- Animated Numerical Counters --- */
-  let countersAnimated = false;
-  const counterElements = document.querySelectorAll('.counter');
-
-  function animateCounters() {
-    counterElements.forEach(counter => {
-      const target = +counter.getAttribute('data-target');
-      const duration = 1800;
-      const stepTime = 20;
-      const steps = duration / stepTime;
-      const increment = target / steps;
-      let current = 0;
-
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-          counter.textContent = target;
-          clearInterval(timer);
-        } else {
-          counter.textContent = Math.floor(current);
-        }
-      }, stepTime);
-    });
-  }
-
-  const statsSection = document.querySelector('.stats-section');
-  if (statsSection) {
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && !countersAnimated) {
-          animateCounters();
-          countersAnimated = true;
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    counterObserver.observe(statsSection);
-  }
-
   /* --- Tiles Showcase Search & Category Filter --- */
   const filterBtns = document.querySelectorAll('.tile-filter-btn');
   const tileCards = document.querySelectorAll('.tile-card');
@@ -260,114 +221,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'ArrowLeft') prevLightbox();
     }
   });
-
-  /* --- Testimonials Carousel --- */
-  const reviews = [
-    { text: "We renovated our entire duplex villa with Italian marble and leather-finish tiles from Aashiyana Decor. The quality is exceptional and the team was supportive throughout. Highly recommend!", name: "Rajesh Kumar", loc: "Mansarovar, Jaipur", init: "RK", stars: 5, badge: "Homeowner" },
-    { text: "Best place to source tiles and granite in Jaipur. Stunning collection, very competitive pricing, and delivery arrived right on time with zero damage. Will definitely source again.", name: "Priya Sharma", loc: "Gopalpura, Jaipur", init: "PS", stars: 5, badge: "Homeowner" },
-    { text: "As a contractor, I have been sourcing granite, marble and quartz from Aashiyana for years. Consistent lot quality, authentic wholesale pricing, and a team that truly understands trade schedules.", name: "Amit Meena", loc: "Contractor, Jaipur", init: "AM", stars: 5, badge: "Contractor" },
-    { text: "Humne apne naye ghar ke liye yahan se Syncstone tiles liye - bilkul waise hi aaye jaise showroom mein dikhaye the. Bahut hi sundar finish aur staff bhi genuinely helpful tha!", name: "Sunita Verma", loc: "Vaishali Nagar, Jaipur", init: "SV", stars: 5, badge: "Homeowner" },
-    { text: "Installed the 60×120 leather-finish tiles in my corporate office lobby - client response has been phenomenal. Everyone asks where we sourced them. Great product, punctual service.", name: "Vivek Joshi", loc: "C-Scheme, Jaipur", init: "VJ", stars: 5, badge: "Commercial Client" },
-    { text: "Imported marble ki variety aur slabs dekh ke dil khush ho gaya. Mandot ji gave us transparent lot rates with no hidden costs. Aashiyana Decor se better option Jaipur mein milna mushkil hai.", name: "Neeraj Khandelwal", loc: "Pratap Nagar, Jaipur", init: "NK", stars: 5, badge: "Homeowner" },
-    { text: "We were building our dream villa and required custom cut natural stone. Aashiyana offered the most curated range we found across Rajasthan. Punctual dispatch and zero breakage.", name: "Dr. Deepika Rathore", loc: "Jagatpura, Jaipur", init: "DR", stars: 5, badge: "Homeowner" },
-    { text: "Kitchen ke liye Specta Quartz countertop liya - turmeric aur masala stains bilkul saaf ho jate hain without any marks. Finish ekdum smooth hai aur Mandot ji personally attended us.", name: "Meena Gupta", loc: "Tonk Road, Jaipur", init: "MG", stars: 5, badge: "Homeowner" },
-    { text: "Managed a boutique hotel development in Jaipur and needed bulk granite slabs at genuine wholesale. Aashiyana gave us the best pricing in the city without compromising block quality.", name: "Harish Singhania", loc: "Hotel Developer, Jaipur", init: "HS", stars: 5, badge: "Hotel Developer" },
-    { text: "Aashiyana Decor is my trusted first call for residential assignments. Their Syncstone range photographs beautifully in completed portfolios and clients love the tactile feel.", name: "Tanya Rajput", loc: "Principal Designer, Studio Tanya", init: "TR", stars: 5, badge: "Interior Designer" },
-    { text: "I have specified Aashiyana's imported marble and natural stone across six residential and two commercial projects this year. Lead times are dependable and pricing fits luxury budgets.", name: "Karan Mathur", loc: "Principal Architect, KM Architects", init: "KM", stars: 5, badge: "Architect" },
-    { text: "Maine apne multiple projects mein Aashiyana ka leather-finish tile aur quartz use kiya hai. Clients ka feedback always positive hota hai. Safe on-site delivery in Mansarovar.", name: "Shruti Pareek", loc: "Interior Designer, Mansarovar", init: "SP", stars: 5, badge: "Interior Designer" },
-    { text: "When clients demand premium stone at a sensible budget, Aashiyana Decor solves that challenge effortlessly. From Calacatta to Black Galaxy granite - everything under one roof.", name: "Rohit Bhardwaj", loc: "Design Architect, RB Studio", init: "RB", stars: 5, badge: "Architect" },
-    { text: "The Syncstone marble-look tiles saved our schedule - client desired an Italian look on an engineered budget. The end result was stunning and guests cannot tell the difference.", name: "Neha Agarwal", loc: "Founder, Neha A. Interiors", init: "NA", stars: 5, badge: "Interior Designer" }
-  ];
-
-  const track = document.getElementById('testiTrack');
-  const dotsWrap = document.getElementById('testiDots');
-
-  if (track && dotsWrap) {
-    track.innerHTML = '';
-    reviews.forEach(r => {
-      const card = document.createElement('div');
-      card.className = 'testi-card';
-      const starsHtml = Array.from({length: 5}, (_, i) => `<i class="fa-svg" aria-hidden="true"><svg focusable="false"><use href="#${i < r.stars ? 'i-star' : 'i-star-r'}"></use></svg></i>`).join('');
-
-      card.innerHTML = `
-        <span class="testi-badge"><i class="fa-svg" aria-hidden="true"><svg focusable="false"><use href="#i-certificate"></use></svg></i> ${r.badge || 'Verified Client'}</span>
-        <div class="testi-stars">${starsHtml}</div>
-        <p class="testi-text">"${r.text}"</p>
-        <div class="testi-author">
-          <div class="testi-avatar">${r.init}</div>
-          <div>
-            <div class="testi-name">${r.name}</div>
-            <div class="testi-loc">${r.loc}</div>
-          </div>
-        </div>
-      `;
-      track.appendChild(card);
-    });
-
-    let perView = window.innerWidth <= 640 ? 1 : window.innerWidth <= 991 ? 2 : 3;
-    let currentTestiIdx = 0;
-    const totalSlides = reviews.length;
-
-    function updateDots() {
-      dotsWrap.innerHTML = '';
-      const numDots = Math.ceil(totalSlides / perView);
-      for (let i = 0; i < numDots; i++) {
-        const dot = document.createElement('button');
-        dot.className = 'testi-dot' + (Math.floor(currentTestiIdx / perView) === i ? ' active' : '');
-        dot.setAttribute('aria-label', `Go to review slide ${i + 1}`);
-        dot.addEventListener('click', () => goToTesti(i * perView));
-        dotsWrap.appendChild(dot);
-      }
-    }
-
-    function getCardStride() {
-      const cards = track.querySelectorAll('.testi-card');
-      if (!cards.length) return 0;
-      return cards[0].offsetWidth + 24;
-    }
-
-    function goToTesti(idx) {
-      const maxIdx = totalSlides - perView;
-      currentTestiIdx = Math.max(0, Math.min(idx, maxIdx));
-      track.style.transform = `translateX(-${currentTestiIdx * getCardStride()}px)`;
-
-      dotsWrap.querySelectorAll('.testi-dot').forEach((dot, i) => {
-        dot.classList.toggle('active', Math.floor(currentTestiIdx / perView) === i);
-      });
-    }
-
-    const prevBtn = document.getElementById('testiPrev');
-    const nextBtn = document.getElementById('testiNext');
-    if (prevBtn) prevBtn.addEventListener('click', () => goToTesti(currentTestiIdx - perView));
-    if (nextBtn) nextBtn.addEventListener('click', () => goToTesti(currentTestiIdx + perView));
-
-    updateDots();
-
-    let testiTimer = setInterval(() => {
-      const maxIdx = totalSlides - perView;
-      goToTesti(currentTestiIdx + perView > maxIdx ? 0 : currentTestiIdx + perView);
-    }, 5500);
-
-    const carouselWrapper = document.querySelector('.testi-carousel-wrapper');
-    if (carouselWrapper) {
-      carouselWrapper.addEventListener('mouseenter', () => clearInterval(testiTimer));
-      carouselWrapper.addEventListener('mouseleave', () => {
-        testiTimer = setInterval(() => {
-          const maxIdx = totalSlides - perView;
-          goToTesti(currentTestiIdx + perView > maxIdx ? 0 : currentTestiIdx + perView);
-        }, 5500);
-      });
-    }
-
-    window.addEventListener('resize', () => {
-      const newPerView = window.innerWidth <= 640 ? 1 : window.innerWidth <= 991 ? 2 : 3;
-      if (newPerView !== perView) {
-        perView = newPerView;
-        updateDots();
-        goToTesti(0);
-      }
-    });
-  }
 
   /* --- FAQ Accordion Toggle --- */
   document.querySelectorAll('.faq-question').forEach(btn => {
@@ -534,22 +387,13 @@ function sendViaWhatsApp() {
   text += `🏷️ *Category:* ${encodeURIComponent(category)}%0A`;
   if (msg) text += `📝 *Requirements:* ${encodeURIComponent(msg)}%0A`;
 
-  window.open(`https://wa.me/919468634597?text=${text}`, '_blank');
-  showToast('Redirecting to WhatsApp with your details...');
+  window.open(`https://wa.me/919468634597?text=${text}`, '_blank', 'noopener,noreferrer');
+  showToast('Opening WhatsApp with your enquiry details...');
 }
 
 function handleFormSubmit(e) {
   e.preventDefault();
-  const nameEl = document.getElementById('fName');
-  const phoneEl = document.getElementById('fPhone');
-  if (!nameEl || !phoneEl || !nameEl.value.trim() || !phoneEl.value.trim()) {
-    showToast('Please fill in your name and phone number.');
-    return;
-  }
-
-  showToast('Enquiry received! Our stone specialist will call you shortly.');
-  const form = document.getElementById('enquiryForm');
-  if (form) form.reset();
+  sendViaWhatsApp();
 }
 
 function showToast(message) {

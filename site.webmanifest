@@ -5,12 +5,18 @@
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#111113",
+  "theme_color": "#342878",
   "icons": [
     {
-      "src": "/aashlogo.jpg",
-      "sizes": "188x67",
-      "type": "image/jpeg",
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     },
     {
@@ -21,4 +27,3 @@
     }
   ]
 }
-
