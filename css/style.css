@@ -4933,3 +4933,11 @@ footer.footer-expanded .footer-collapsible-part {
   fill: currentColor;
   display: block;
 }
+
+/* Mobile tile-card badge clearance (390px 2-column cards) */
+@media (max-width: 640px) {
+  .tile-card-overlay { padding: 10px; }
+  .tile-badge { top: 8px; left: 8px; font-size: 0.64rem; padding: 2px 7px; }
+  .tile-title { font-size: 0.78rem; line-height: 1.25; margin-bottom: 2px; }
+  .tile-subtitle { font-size: 0.68rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}

@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
       st.textContent =
         '#adShortlistPill{position:fixed;left:24px;bottom:24px;z-index:999990;display:none;align-items:center;gap:8px;background:#2C2825;color:#FAF8F5;border:1px solid #806438;border-radius:999px;padding:11px 18px;font:600 0.85rem/1 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.22);cursor:pointer;}' +
         '#adShortlistDrawer{position:fixed;inset:0;z-index:1000001;display:none;align-items:center;justify-content:center;background:rgba(17,17,19,0.62);padding:16px;}' +
-        '@media (max-width:768px){#adShortlistPill{left:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:10px 15px;}#adShortlistDrawer{align-items:flex-end;padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));}}';
+        '@media (max-width:768px){#adShortlistPill{left:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:10px 15px;}#adShortlistDrawer{align-items:flex-end;padding:12px 12px calc(92px + env(safe-area-inset-bottom,0px));}}';
       document.head.appendChild(st);
     }
 
