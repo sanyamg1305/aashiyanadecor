@@ -119,6 +119,10 @@ for f in html_files:
         if depth > 0:
             errors.append(f"{f}: {depth} unclosed brace(s) in inline <style>")
 
+    # Guard against em dashes
+    if "\u2014" in c or "&mdash;" in c:
+        errors.append(f"{f}: contains em dash")
+
     # Guard against accidental price figures (no-prices policy)
     body = re.sub(r"<(style|script)[^>]*>.*?</\1>", " ", c, flags=re.S | re.I)
     if re.search(r"(?:₹|\bRs\.?\s*\d|\bINR\s*\d|\blakh\b)", body):

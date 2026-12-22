@@ -301,6 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
       renderShortlistPill();
       renderShortlistDrawer();
       if (currentLightboxMeta.title) updateShortlistToggle(currentLightboxMeta.title, currentLightboxMeta.sub);
+      document.dispatchEvent(new CustomEvent('ad:shortlist-changed'));
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && drawer.style.display === 'flex') {
@@ -361,6 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderShortlistPill();
         renderShortlistDrawer();
         if (currentLightboxMeta.title) updateShortlistToggle(currentLightboxMeta.title, currentLightboxMeta.sub);
+        document.dispatchEvent(new CustomEvent('ad:shortlist-changed'));
       });
 
       row.appendChild(info);
