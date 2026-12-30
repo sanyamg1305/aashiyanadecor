@@ -12,6 +12,8 @@ import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 
+import build_css
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
@@ -53,6 +55,10 @@ for f in html_files:
     if len(re.findall(r"<h1\b", c, re.I)) != 1:
         errors.append(f"{f}: expected exactly 1 <h1>")
 
+    # Site menu
+    if 'id="header"' not in c:
+        errors.append(f"{f}: missing site header")
+
     # Duplicate IDs
     ids = re.findall(r'\bid=["\']([^"\']+)["\']', c)
     for k, v in Counter(ids).items():
@@ -75,6 +81,9 @@ for f in html_files:
             json.loads(raw)
         except Exception as exc:
             errors.append(f"{f}: invalid JSON-LD ({exc})")
+        # Google rejects Product without offers, review or aggregateRating
+        if '"Product"' in raw and not re.search(r'"(?:offers|review|aggregateRating)"', raw):
+            errors.append(f"{f}: Product schema without offers, review or aggregateRating")
         if '"TileStore"' in raw:
             errors.append(f"{f}: invalid schema type TileStore")
 
@@ -146,6 +155,10 @@ for jf in ("vercel.json", "site.webmanifest"):
         json.load(open(jf, encoding="utf-8"))
     except Exception as exc:
         errors.append(f"{jf}: invalid JSON ({exc})")
+
+# Inlined CSS must match css/style.css
+for path in build_css.stale_files():
+    errors.append(f"{path}: CSS out of date, run python3 scripts/build_css.py")
 
 print(f"Audited {len(html_files)} HTML pages + 5 config/feed files")
 print(f"Errors: {len(errors)} | Warnings: {len(warnings)}")

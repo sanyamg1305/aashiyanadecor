@@ -547,6 +547,27 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+/* --- Lead Tracking (GA4) ---
+   Blog share links (wa.me without our number) are not leads and are skipped.
+   Sends whatsapp_click, call_click and directions_click for every matching link,
+   and generate_lead for the contact form. Never include names, numbers or message text. */
+function trackLead(eventName, params) {
+  if (typeof window.gtag !== 'function') return;
+  window.gtag('event', eventName, Object.assign({ page_path: window.location.pathname }, params));
+}
+
+document.addEventListener('click', (e) => {
+  const link = e.target.closest && e.target.closest('a[href]');
+  if (!link) return;
+  const href = link.href;
+  let eventName = '';
+  if (href.startsWith('https://wa.me/919468634597')) eventName = 'whatsapp_click';
+  else if (href.startsWith('tel:')) eventName = 'call_click';
+  else if (/^https:\/\/(maps\.google\.com|(www\.)?google\.com\/maps|maps\.app\.goo\.gl)/.test(href)) eventName = 'directions_click';
+  if (!eventName) return;
+  trackLead(eventName, { link_text: link.textContent.trim().replace(/\s+/g, ' ').slice(0, 80) });
+}, true);
+
 /* --- WhatsApp Form Integration --- */
 function sendViaWhatsApp() {
   const nameEl = document.getElementById('fName');
@@ -566,15 +587,42 @@ function sendViaWhatsApp() {
     return;
   }
 
-  let text = `*New Stone & Tile Enquiry - Aashiyana Decor*%0A`;
-  text += `👤 *Name:* ${encodeURIComponent(name)}%0A`;
-  text += `📞 *Phone:* ${encodeURIComponent(phone)}%0A`;
-  if (email) text += `✉️ *Email:* ${encodeURIComponent(email)}%0A`;
-  text += `🏷️ *Category:* ${encodeURIComponent(category)}%0A`;
-  if (msg) text += `📝 *Requirements:* ${encodeURIComponent(msg)}%0A`;
+  let text = `*New Stone & Tile Enquiry - Aashiyana Decor*\n`;
+  text += `👤 *Name:* ${name}\n`;
+  text += `📞 *Phone:* ${phone}\n`;
+  if (email) text += `✉️ *Email:* ${email}\n`;
+  text += `🏷️ *Category:* ${category}\n`;
+  if (msg) text += `📝 *Requirements:* ${msg}\n`;
 
-  window.open(`https://wa.me/919468634597?text=${text}`, '_blank', 'noopener,noreferrer');
+  const waUrl = `https://wa.me/919468634597?text=${encodeURIComponent(text)}`;
+  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  trackLead('generate_lead', { method: 'whatsapp_form', material: category });
+  showEnquiryFollowUp(waUrl);
   showToast('Opening WhatsApp with your enquiry details...');
+}
+
+/* The enquiry only arrives once the visitor presses send in WhatsApp, so say so
+   and offer another way through if WhatsApp did not open. */
+function showEnquiryFollowUp(waUrl) {
+  const form = document.getElementById('enquiryForm');
+  if (!form) return;
+  let box = document.getElementById('enquiryFollowUp');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'enquiryFollowUp';
+    box.setAttribute('role', 'status');
+    box.style.cssText = 'margin-top:20px;padding:18px 20px;background:#FAF8F5;border:1px solid #806438;border-radius:6px;color:#2C2825;font-size:0.92rem;line-height:1.6;';
+    form.appendChild(box);
+  }
+  box.innerHTML =
+    '<strong>One more step: press send in WhatsApp.</strong>' +
+    '<p style="margin:6px 0 14px;">We receive your enquiry only after you send the message. If WhatsApp did not open, use one of these:</p>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+      '<a id="enquiryRetry" target="_blank" rel="noopener" style="flex:1;min-width:170px;text-align:center;background:#1E7E45;color:#FFFFFF;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:4px;">Open WhatsApp again</a>' +
+      '<a href="tel:+919468634597" style="flex:1;min-width:170px;text-align:center;background:#FFFFFF;color:#2C2825;border:1px solid #E5DEC9;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:4px;">Call +91 94686 34597</a>' +
+    '</div>';
+  box.querySelector('#enquiryRetry').href = waUrl;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function handleFormSubmit(e) {

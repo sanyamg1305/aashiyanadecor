@@ -4130,7 +4130,15 @@ body {
 /* ==========================================================================
    COLLAPSIBLE / SHRINKABLE FOOTER (ALL TEMPLATES)
    ========================================================================== */
-
+/* Added to the page by js/main.js */
+.footer-compact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 18px 0;
+}
 
 .footer-compact-info {
   display: flex;
@@ -4296,7 +4304,12 @@ footer.footer-is-collapsible:not(.footer-expanded) .atelier-footer-bottom {
 }
 
 @media (max-width: 768px) {
-  
+  .footer-compact-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+  }
   .footer-compact-nav {
     gap: 6px 12px;
     font-size: 0.78rem;
