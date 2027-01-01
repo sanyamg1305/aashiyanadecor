@@ -4954,3 +4954,19 @@ footer.footer-expanded .footer-collapsible-part {
   .tile-title { font-size: 0.78rem; line-height: 1.25; margin-bottom: 2px; }
   .tile-subtitle { font-size: 0.68rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
+
+/* Buyer guide blocks on category pages (granite, tiles, marble) */
+.buyer-guide { background: #FAF8F5; border-top: 1px solid #E5DEC9; padding: 64px 0; }
+.buyer-guide .section-header { margin-bottom: 28px; }
+.buyer-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #E5DEC9; border-radius: 4px; background: #FFFFFF; }
+.buyer-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 0.94rem; color: #2C2825; }
+.buyer-table th { background: #2C2825; color: #FFFFFF; text-align: left; padding: 14px 18px; font-size: 0.82rem; letter-spacing: 0.04em; }
+.buyer-table td { padding: 14px 18px; border-top: 1px solid #E5DEC9; line-height: 1.55; vertical-align: top; }
+.buyer-table a, .buyer-card a, .buyer-text a { color: #806438; font-weight: 600; text-decoration: underline; }
+.buyer-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
+@media (min-width: 640px) { .buyer-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .buyer-grid { grid-template-columns: repeat(4, 1fr); } }
+.buyer-card { background: #FFFFFF; border: 1px solid #E5DEC9; border-radius: 4px; padding: 22px; }
+.buyer-card h3 { font-size: 1.05rem; color: #1C1917; margin: 0 0 8px; }
+.buyer-card p, .buyer-text { font-size: 0.95rem; line-height: 1.7; color: #2C2825; margin: 0; }
+.buyer-text { max-width: 860px; margin: 24px auto 0; }
