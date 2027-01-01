@@ -89,8 +89,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeCategory = 'all';
   let activeQuery = '';
 
+  /* Homepage library starts with two of each material; the button, a filter or a search shows more */
+  const libraryMore = document.getElementById('libraryMore');
+  let libraryOpen = !libraryMore;
+
   function applyTileFilters() {
     let visibleCount = 0;
+    const perCat = {};
     tileCards.forEach(card => {
       const cat = card.getAttribute('data-cat') || '';
       const name = (card.getAttribute('data-name') || '').toLowerCase();
@@ -100,29 +105,27 @@ document.addEventListener('DOMContentLoaded', () => {
       const matchesSearch = !activeQuery || name.includes(activeQuery) || sub.includes(activeQuery);
 
       if (matchesCat && matchesSearch) {
-        card.classList.remove('hidden');
         visibleCount++;
+        perCat[cat] = (perCat[cat] || 0) + 1;
+        const tucked = !libraryOpen && activeCategory === 'all' && !activeQuery && perCat[cat] > 2;
+        card.classList.toggle('hidden', tucked);
       } else {
         card.classList.add('hidden');
       }
     });
 
+    if (libraryMore) libraryMore.hidden = libraryOpen || activeCategory !== 'all' || !!activeQuery;
     if (tileCount) {
       tileCount.textContent = `Displaying ${visibleCount} tile${visibleCount === 1 ? '' : 's'}`;
     }
   }
 
-  /* Cards glide to their new places when a filter is picked */
-  function animateTileFilters() {
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (still || !document.startViewTransition || tileCards.length > 48) {
+  if (libraryMore) {
+    libraryMore.addEventListener('click', () => {
+      libraryOpen = true;
       applyTileFilters();
-      return;
-    }
-    const nearby = Array.from(tileCards).filter(c => c.getBoundingClientRect().top < window.innerHeight * 2);
-    nearby.forEach((c, i) => { c.style.viewTransitionName = `stone-${i}`; });
-    const done = () => nearby.forEach(c => { c.style.viewTransitionName = ''; });
-    document.startViewTransition(applyTileFilters).finished.then(done, done);
+    });
+    applyTileFilters();
   }
 
   filterBtns.forEach(btn => {
@@ -130,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       activeCategory = btn.getAttribute('data-filter');
-      animateTileFilters();
+      applyTileFilters();
     });
   });
 
@@ -506,32 +509,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
     }
-  }
-
-  /* --- Scroll-linked motion: sets --p from 0 to 1 on [data-scroll] blocks --- */
-  const scrollBlocks = document.querySelectorAll('[data-scroll]');
-  if (scrollBlocks.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let ticking = false;
-    const updateScrollBlocks = () => {
-      ticking = false;
-      const vh = window.innerHeight;
-      scrollBlocks.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
-        const pan = el.dataset.scroll === 'pan';
-        const p = pan ? (vh - r.top) / (vh + r.height) : (vh * 0.9 - r.top) / (vh * 0.72);
-        el.style.setProperty('--p', Math.min(Math.max(p, 0), 1).toFixed(3));
-      });
-    };
-    const queueScrollBlocks = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateScrollBlocks);
-      }
-    };
-    window.addEventListener('scroll', queueScrollBlocks, { passive: true });
-    window.addEventListener('resize', queueScrollBlocks);
-    updateScrollBlocks();
   }
 
   /* --- Scroll-Triggered Staggered Reveal Animations (Zero-CLS) --- */
