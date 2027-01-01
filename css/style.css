@@ -4970,3 +4970,11 @@ footer.footer-expanded .footer-collapsible-part {
 .buyer-card h3 { font-size: 1.05rem; color: #1C1917; margin: 0 0 8px; }
 .buyer-card p, .buyer-text { font-size: 0.95rem; line-height: 1.7; color: #2C2825; margin: 0; }
 .buyer-text { max-width: 860px; margin: 24px auto 0; }
+
+/* Make in-text links in blog posts visible (buttons and styled links are left alone) */
+.post-body p a:not([class]):not([style]),
+.post-body li a:not([class]):not([style]),
+.post-body td a:not([class]):not([style]),
+.article-body p a:not([class]):not([style]),
+.article-body li a:not([class]):not([style]),
+.article-body td a:not([class]):not([style]) { color: #806438; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
