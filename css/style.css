@@ -4978,3 +4978,10 @@ footer.footer-expanded .footer-collapsible-part {
 .article-body p a:not([class]):not([style]),
 .article-body li a:not([class]):not([style]),
 .article-body td a:not([class]):not([style]) { color: #806438; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Short direct answer at the top of blog guides */
+.quick-answer { background: #FAF8F5; border: 1px solid #E5DEC9; border-left: 4px solid #806438; border-radius: 4px; padding: 20px 22px; margin: 20px 0 28px; }
+.quick-answer .quick-answer-label { display: block; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #806438; margin-bottom: 6px; }
+.quick-answer h2 { font-size: 1.2rem; line-height: 1.35; margin: 0 0 8px; padding: 0; border: 0; color: #1C1917; }
+.quick-answer h2::before, .quick-answer h2::after { display: none; }
+.quick-answer p { margin: 0; font-size: 1rem; line-height: 1.7; color: #2C2825; }
