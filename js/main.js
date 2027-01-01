@@ -112,12 +112,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  /* Cards glide to their new places when a filter is picked */
+  function animateTileFilters() {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !document.startViewTransition || tileCards.length > 48) {
+      applyTileFilters();
+      return;
+    }
+    const nearby = Array.from(tileCards).filter(c => c.getBoundingClientRect().top < window.innerHeight * 2);
+    nearby.forEach((c, i) => { c.style.viewTransitionName = `stone-${i}`; });
+    const done = () => nearby.forEach(c => { c.style.viewTransitionName = ''; });
+    document.startViewTransition(applyTileFilters).finished.then(done, done);
+  }
+
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       activeCategory = btn.getAttribute('data-filter');
-      applyTileFilters();
+      animateTileFilters();
     });
   });
 
@@ -255,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const st = document.createElement('style');
       st.id = 'adShortlistStyle';
       st.textContent =
-        '#adShortlistPill{position:fixed;left:24px;bottom:24px;z-index:999990;display:none;align-items:center;gap:8px;background:#2C2825;color:#FAF8F5;border:1px solid #806438;border-radius:999px;padding:11px 18px;font:600 0.85rem/1 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.22);cursor:pointer;}' +
+        '#adShortlistPill{position:fixed;left:24px;bottom:24px;z-index:999990;display:none;align-items:center;gap:8px;background:#15191A;color:#F5F6F4;border:1px solid #5C6566;border-radius:2px;padding:12px 18px;font:600 0.9rem/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.22);cursor:pointer;}' +
         '#adShortlistDrawer{position:fixed;inset:0;z-index:1000001;display:none;align-items:center;justify-content:center;background:rgba(17,17,19,0.62);padding:16px;}' +
         '@media (max-width:768px){#adShortlistPill{left:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));padding:10px 15px;}#adShortlistDrawer{align-items:flex-end;padding:12px 12px calc(92px + env(safe-area-inset-bottom,0px));}}';
       document.head.appendChild(st);
@@ -273,15 +286,15 @@ document.addEventListener('DOMContentLoaded', () => {
     drawer.setAttribute('aria-modal', 'true');
     drawer.setAttribute('aria-label', 'Shortlisted stone and tile samples');
     drawer.innerHTML =
-      '<div style="width:100%;max-width:480px;max-height:80vh;overflow-y:auto;background:#FFFFFF;border:1px solid #E5DEC9;border-radius:8px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,0.28);color:#2C2825;">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5DEC9;padding-bottom:12px;margin-bottom:12px;">' +
-          '<h3 style="margin:0;font-size:1.05rem;letter-spacing:0.04em;text-transform:uppercase;">Sample Shortlist</h3>' +
-          '<button type="button" id="adShortlistClose" aria-label="Close shortlist" style="background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:#2C2825;">&times;</button>' +
+      '<div style="width:100%;max-width:480px;max-height:80vh;overflow-y:auto;background:#FFFFFF;border:1px solid #D3D9D5;border-radius:8px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,0.28);color:#15191A;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #D3D9D5;padding-bottom:12px;margin-bottom:12px;">' +
+          '<h3 style="margin:0;font-size:1.15rem;">Sample Shortlist</h3>' +
+          '<button type="button" id="adShortlistClose" aria-label="Close shortlist" style="background:none;border:none;font-size:1.4rem;line-height:1;cursor:pointer;color:#15191A;">&times;</button>' +
         '</div>' +
         '<div id="adShortlistList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>' +
         '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
           '<a id="adShortlistWa" href="#" target="_blank" rel="noopener" style="flex:1;min-width:200px;text-align:center;background:#1E7E45;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:0.9rem;padding:12px 16px;border-radius:4px;">Send Shortlist on WhatsApp &rarr;</a>' +
-          '<button type="button" id="adShortlistClear" style="background:#FAF8F5;color:#57534E;border:1px solid #E5DEC9;font-size:0.85rem;padding:12px 14px;border-radius:4px;cursor:pointer;">Clear</button>' +
+          '<button type="button" id="adShortlistClear" style="background:#F5F6F4;color:#4C5556;border:1px solid #D3D9D5;font-size:0.85rem;padding:12px 14px;border-radius:4px;cursor:pointer;">Clear</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(drawer);
@@ -330,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!items.length) {
       const empty = document.createElement('p');
-      empty.style.cssText = 'margin:0;color:#57534E;font-size:0.9rem;';
+      empty.style.cssText = 'margin:0;color:#4C5556;font-size:0.9rem;';
       empty.textContent = 'No samples shortlisted yet. Open any tile, marble, granite, or quartz preview and tap "+ Add to Shortlist".';
       listEl.appendChild(empty);
       waEl.style.display = 'none';
@@ -341,13 +354,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const lines = ['Hi Aashiyana Decor, I shortlisted these samples on your website:'];
     items.forEach((it, idx) => {
       const row = document.createElement('div');
-      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#FAF8F5;border:1px solid #E5DEC9;border-radius:4px;';
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#F5F6F4;border:1px solid #D3D9D5;border-radius:4px;';
       const info = document.createElement('div');
       const strong = document.createElement('div');
       strong.style.cssText = 'font-weight:600;font-size:0.9rem;';
       strong.textContent = it.title;
       const sub = document.createElement('div');
-      sub.style.cssText = 'font-size:0.8rem;color:#57534E;';
+      sub.style.cssText = 'font-size:0.8rem;color:#4C5556;';
       sub.textContent = it.sub;
       info.appendChild(strong);
       info.appendChild(sub);
@@ -384,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn = document.createElement('button');
       btn.type = 'button';
       btn.id = 'lightboxShortlistBtn';
-      btn.style.cssText = 'padding:10px 16px;font-size:0.85rem;font-weight:600;border-radius:4px;border:1px solid #806438;cursor:pointer;background:#FAF8F5;color:#2C2825;';
+      btn.style.cssText = 'padding:10px 16px;font-size:0.85rem;font-weight:600;border-radius:4px;border:1px solid #A3432C;cursor:pointer;background:#F5F6F4;color:#15191A;';
       lightboxWaBtn.parentElement.insertBefore(btn, lightboxWaBtn);
       btn.addEventListener('click', () => {
         const cur = currentLightboxMeta;
@@ -402,8 +415,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     const saved = loadShortlist().some((x) => x.title === title && x.sub === sub);
     btn.textContent = saved ? '✓ Shortlisted' : '+ Add to Shortlist';
-    btn.style.background = saved ? '#2C2825' : '#FAF8F5';
-    btn.style.color = saved ? '#FAF8F5' : '#2C2825';
+    btn.style.background = saved ? '#15191A' : '#F5F6F4';
+    btn.style.color = saved ? '#F5F6F4' : '#15191A';
   }
 
   renderShortlistPill();
@@ -495,13 +508,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  /* --- Scroll-linked motion: sets --p from 0 to 1 on [data-scroll] blocks --- */
+  const scrollBlocks = document.querySelectorAll('[data-scroll]');
+  if (scrollBlocks.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const updateScrollBlocks = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      scrollBlocks.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) return;
+        const pan = el.dataset.scroll === 'pan';
+        const p = pan ? (vh - r.top) / (vh + r.height) : (vh * 0.9 - r.top) / (vh * 0.72);
+        el.style.setProperty('--p', Math.min(Math.max(p, 0), 1).toFixed(3));
+      });
+    };
+    const queueScrollBlocks = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollBlocks);
+      }
+    };
+    window.addEventListener('scroll', queueScrollBlocks, { passive: true });
+    window.addEventListener('resize', queueScrollBlocks);
+    updateScrollBlocks();
+  }
+
   /* --- Scroll-Triggered Staggered Reveal Animations (Zero-CLS) --- */
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReduced && 'IntersectionObserver' in window) {
     const revealSelectors = [
       '.atelier-section-header',
-      '.atelier-manifesto',
-      '.atelier-monolith',
+      '.section-header',
+      '.atelier-swatch-card',
+      '.yard-city',
+      '.buyer-card',
+      '.buyer-table-wrap',
+      '.granite-item',
+      '.quartz-item',
       '.atelier-card',
       '.atelier-service-card',
       '.blog-card',
@@ -532,15 +576,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (toObserve.length) {
+      const show = (el, obs) => {
+        el.classList.remove('reveal-pending');
+        el.classList.add('reveal-visible');
+        obs.unobserve(el);
+        // Hand hover effects back to the card once it has arrived
+        setTimeout(() => el.classList.remove('reveal-visible'), 1400);
+      };
       const revealObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('reveal-pending');
-            entry.target.classList.add('reveal-visible');
-            obs.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) show(entry.target, obs);
         });
       }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      // Fast scrolls and in-page jumps can skip past blocks: never leave those hidden
+      window.addEventListener('scrollend', () => {
+        document.querySelectorAll('.reveal-pending').forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) show(el, revealObserver);
+        });
+      }, { passive: true });
 
       toObserve.forEach((el) => revealObserver.observe(el));
     }
@@ -611,7 +664,7 @@ function showEnquiryFollowUp(waUrl) {
     box = document.createElement('div');
     box.id = 'enquiryFollowUp';
     box.setAttribute('role', 'status');
-    box.style.cssText = 'margin-top:20px;padding:18px 20px;background:#FAF8F5;border:1px solid #806438;border-radius:6px;color:#2C2825;font-size:0.92rem;line-height:1.6;';
+    box.style.cssText = 'margin-top:20px;padding:18px 20px;background:#F5F6F4;border:1px solid #A3432C;border-radius:6px;color:#15191A;font-size:0.92rem;line-height:1.6;';
     form.appendChild(box);
   }
   box.innerHTML =
@@ -619,7 +672,7 @@ function showEnquiryFollowUp(waUrl) {
     '<p style="margin:6px 0 14px;">We receive your enquiry only after you send the message. If WhatsApp did not open, use one of these:</p>' +
     '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
       '<a id="enquiryRetry" target="_blank" rel="noopener" style="flex:1;min-width:170px;text-align:center;background:#1E7E45;color:#FFFFFF;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:4px;">Open WhatsApp again</a>' +
-      '<a href="tel:+919468634597" style="flex:1;min-width:170px;text-align:center;background:#FFFFFF;color:#2C2825;border:1px solid #E5DEC9;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:4px;">Call +91 94686 34597</a>' +
+      '<a href="tel:+919468634597" style="flex:1;min-width:170px;text-align:center;background:#FFFFFF;color:#15191A;border:1px solid #D3D9D5;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:4px;">Call +91 94686 34597</a>' +
     '</div>';
   box.querySelector('#enquiryRetry').href = waUrl;
   box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
