@@ -2,7 +2,7 @@
 """Rebuild css/style.min.css and the trimmed CSS copy inlined in every page.
 
 css/style.css is the only stylesheet to edit by hand. After editing it, or after
-adding new classes to a page or to js/main.js, run from the repository root:
+adding new classes to a page or to js/main.js or js/floor.js, run from the repository root:
   python3 scripts/build_css.py          rewrite style.min.css and all pages
   python3 scripts/build_css.py --check  change nothing, exit 1 if out of date
 """
@@ -81,7 +81,7 @@ def names_in(html, script):
 def build():
     """Return {path: expected content} for every generated file."""
     minified = minify(open("css/style.css", encoding="utf-8").read())
-    script = open("js/main.js", encoding="utf-8").read()
+    script = "".join(open(f"js/{n}.js", encoding="utf-8").read() for n in ("main", "floor"))
     result = {"css/style.min.css": minified + "\n"}
     for path in sorted(glob.glob("*.html") + glob.glob("blog/*.html")):
         html = open(path, encoding="utf-8").read()
